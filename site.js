@@ -101,39 +101,6 @@ if ($('#expand-steps')) {
   });
 }
 
-if ($('.hero')) {
-  const slides = [
-    ['exterior-front-sunset.jpg','Exterior at sunset','front'],
-    ['kitchen-island.jpg','Open kitchen and island',''],
-    ['living-room.jpg','Living room with stone fireplace',''],
-    ['exterior-rear-sunset.jpg','Covered deck at sunset','']
-  ];
-  const hero = $('.hero');
-  const media = $('.hero-media');
-  let index = 0;
-  let current = 0;
-  function move(delta) {
-    index = (index + delta + slides.length) % slides.length;
-    const request = ++current;
-    const [src, name, style] = slides[index];
-    const img = new Image();
-    img.className = 'hero-img ' + style;
-    img.alt = name + ' at 1203 NE Meadow Crossing Drive';
-    img.onload = () => {
-      if (current !== request) return;
-      const old = [...media.children];
-      media.append(img);
-      setTimeout(() => old.forEach(el => el.remove()), reduced.matches ? 0 : 480);
-      $('.meter b').textContent = String(index+1).padStart(2,'0');
-      $('.meter i').style.width = (100 * (index+1) / slides.length) + '%';
-      $('#slide-label').textContent = name + ', photo ' + (index+1) + ' of ' + slides.length;
-    };
-    img.src = src;
-  }
-  arrows(hero,move);
-  swipe(hero,move);
-}
-
 if ($('#tour')) {
   const tour = $('#tour');
   const video = $('video',tour);

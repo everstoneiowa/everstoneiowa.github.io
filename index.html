@@ -55,8 +55,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/Lora_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="homes-data.js" defer></script><script src="gallery-data.js" defer></script><script src="emailjs-4.4.1.min.js" defer></script><script src="site.js" defer></script><script src="listings.js?v=map2" defer></script><script src="photos.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=kitchen1">
+  <script src="homes-data.js" defer></script><script src="gallery-data.js" defer></script><script src="emailjs-4.4.1.min.js" defer></script><script src="site.js?v=kitchen1" defer></script><script src="listings.js?v=map2" defer></script><script src="photos.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -74,23 +74,18 @@
 </header>
 <main id="main-content" tabindex="-1">
 
-<section class="hero" id="home" aria-label="Featured home" aria-roledescription="carousel">
- <div class="hero-media"><img class="hero-img front" src="exterior-front-sunset.jpg" alt="Sunset on the front of 1203 NE Meadow Crossing Drive in Ankeny" fetchpriority=high></div>
+<section class="hero" id="home" aria-labelledby="home-title">
+ <div class="hero-media">
+  <img class="hero-img" src="home-kitchen.webp" width="1536" height="1023" alt="Open kitchen with white cabinets, a dark island and glass pendant lights overlooking the living room" fetchpriority="high">
+ </div>
  <div class="wrap hero-body">
   <div class="hero-text">
    <div class="eyebrow">Now Building in Ankeny, Iowa</div>
-   <h1>A name built<br class="desk"> on <em>lasting</em><br class="desk"> foundations.</h1>
+   <h1 id="home-title">A name built<br class="desk"> on <em>lasting</em><br class="desk"> foundations.</h1>
    <p>EverStone Homes is a locally owned home builder committed to quality single-family construction in central Iowa.</p>
    <div class="actions">
      <a class="btn gold" href="#homepage-homes"><span><span class="small-hide">View </span>Available Homes</span></a>
      <button class="play-link" type="button" data-tour><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span><b>Watch <span class="long-only">Video </span>Tour</b></button>
-   </div>
-  </div>
-  <div class="hero-foot">
-   <div class="controls">
-    <span class="visually-hidden" id="slide-label" aria-live="polite">Exterior at sunset, photo 1 of 4</span>
-    <div class="meter" aria-hidden="true"><b>01</b><span><i></i></span>04</div>
-    <button type="button" class="round left" aria-label="Previous featured photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><button type="button" class="round right" aria-label="Next featured photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
    </div>
   </div>
  </div>
