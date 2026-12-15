@@ -1,429 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy"
-    content="
-      default-src 'self';
-      script-src  'self' 'unsafe-inline'
-                  https://unpkg.com
-                  https://api.emailjs.com;
-      style-src   'self' 'unsafe-inline'
-                  https://fonts.googleapis.com
-                  https://fonts.gstatic.com
-                  https://unpkg.com;
-      font-src    'self'
-                  https://fonts.gstatic.com;
-      img-src     'self' data: https:
-                  https://*.tile.openstreetmap.org;
-      connect-src 'self'
-                  https://api.emailjs.com;
-      frame-src   'none';
-      object-src  'none';
-    ">
-  <meta name="theme-color" content="#121613" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b24">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com; frame-src 'none'; object-src 'none'; base-uri 'self'">
   <title>Gallery – EverStone Homes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,300;1,6..72,400;1,6..72,600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="gallery-data.js"></script>
-  <style>
-    :root {
-      --gold: #b8922a; --gold-light: #d4aa4a; --gold-dark: #8a6a1a;
-      --black: #111613; --near-black: #151b17; --dark: #1a211c;
-      --charcoal: #2a322c; --white: #ffffff; --off-white: #f1ede3;
-      --text-muted: #7f7767;
-    }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'Hanken Grotesk',sans-serif; background:var(--off-white); color:var(--black); overflow-x:hidden; }
-
-    /* ─── NAV ─── */
-    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 60px; height:80px; background:rgba(14,14,14,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(184,146,42,0.2); transition:height 0.3s; }
-    .nav-logo { display:flex; align-items:center; text-decoration:none; }
-    .nav-logo img { height:52px; width:auto; display:block; }
-    .nav-links { display:flex; gap:40px; list-style:none; margin:0; padding:0; }
-    .nav-links a { text-decoration:none; color:rgba(255,255,255,0.75); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; font-weight:500; transition:color 0.2s; position:relative; }
-    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transition:transform 0.3s; }
-    .nav-links a:hover { color:var(--gold-light); }
-    .nav-links a:hover::after { transform:scaleX(1); }
-    .nav-links a.nav-active { color:var(--gold); }
-    .nav-links a.nav-active::after { transform:scaleX(1); }
-    .nav-cta { background:var(--gold); color:var(--black) !important; padding:10px 24px; font-weight:600 !important; }
-    .nav-cta:hover { background:var(--gold-light); color:var(--black) !important; }
-    .nav-cta::after { display:none !important; }
-    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
-    .hamburger span { display:block; width:24px; height:2px; background:var(--white); transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s; }
-    .mobile-menu { display:none; position:fixed; top:80px; left:0; right:0; background:rgba(14,14,14,0.98); border-bottom:1px solid rgba(184,146,42,0.2); padding:24px 30px; flex-direction:column; gap:0; z-index:99; }
-    .mobile-menu a { display:block; padding:14px 0; color:rgba(255,255,255,0.75) !important; text-decoration:none; font-size:12px; letter-spacing:0.15em; text-transform:uppercase; font-weight:500; border-bottom:1px solid rgba(255,255,255,0.06); transition:color 0.2s; }
-    .mobile-menu a:hover { color:var(--gold) !important; }
-    .mobile-menu a.nav-cta { margin-top:16px; text-align:center; background:var(--gold); color:var(--black) !important; padding:12px 24px; border-bottom:none; }
-    @media (max-width:900px) { .nav-links { display:none; } .hamburger { display:flex; } nav { padding:0 30px; } }
-
-    /* ─── PAGE HERO ─── */
-    .page-hero { background:linear-gradient(100deg, rgba(13,18,15,0.95) 0%, rgba(13,18,15,0.85) 40%, rgba(13,18,15,0.55) 100%), linear-gradient(to top, rgba(13,18,15,0.9) 0%, rgba(13,18,15,0.35) 60%), url('gallery-hero.jpg') center 55%/cover no-repeat var(--black); padding:150px 60px 90px; position:relative; overflow:hidden; }
-    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%, rgba(184,146,42,0.08) 0%, transparent 70%); }
-    .hero-tag { display:inline-flex; align-items:center; gap:10px; font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:20px; }
-    .hero-tag::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
-    .page-hero h1 { font-family:'Newsreader',serif; font-size:clamp(48px,6vw,88px); font-weight:300; color:var(--white); line-height:1.0; margin-bottom:20px; }
-    .page-hero h1 em { font-style:italic; color:var(--gold); }
-    .gold-divider { width:68px; height:12px; background:none; position:relative; margin:20px 0; } .gold-divider::before { content:''; position:absolute; top:0; left:0; width:68px; height:2px; background:var(--gold); } .gold-divider::after { content:''; position:absolute; top:5px; left:12px; width:42px; height:2px; background:rgba(184,146,42,0.55); box-shadow:12px 5px 0 -0.5px rgba(184,146,42,0.3); }
-    .page-hero p { font-size:14px; line-height:1.8; color:rgba(255,255,255,0.45); max-width:480px; font-weight:300; }
-    @media (max-width:768px) { .page-hero { padding:120px 30px 60px; } }
-
-    /* ─── FILTER BAR ─── */
-    .filter-bar { background:var(--white); border-bottom:1px solid rgba(0,0,0,0.07); padding:0 60px; display:flex; align-items:center; gap:0; position:static; }
-    .filter-btn { padding:20px 24px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; color:var(--text-muted); cursor:pointer; background:none; border:none; border-bottom:2px solid transparent; transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s; white-space:nowrap; }
-    .filter-btn:hover { color:var(--black); }
-    .filter-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
-    .filter-count { display:inline-block; background:rgba(184,146,42,0.15); color:var(--gold); font-size:9px; font-weight:700; padding:2px 6px; margin-left:6px; border-radius:0; }
-    @media (max-width:768px) { .filter-bar { padding:0 16px; overflow-x:auto; } }
-
-    /* ─── GALLERY GRID ─── */
-    .gallery-section { padding:60px 60px 100px; max-width:1400px; margin:0 auto; }
-    .gallery-count { font-size:11px; color:var(--text-muted); letter-spacing:0.1em; margin-bottom:32px; }
-    .gallery-count span { color:var(--black); font-weight:600; }
-
-    .gallery-grid { columns:3 300px; gap:16px; }
-    .gallery-item { break-inside:avoid; margin-bottom:16px; position:relative; overflow:hidden; cursor:pointer; background:var(--charcoal); display:block; width:100%; padding:0; border:0; font:inherit; color:inherit; text-align:left; }
-    .gallery-item img { width:100%; height:auto; display:block; transition:transform 0.5s ease; }
-    .gallery-item:hover img { transform:scale(1.04); }
-    .gallery-item-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%); opacity:0; transition:opacity 0.3s; display:flex; align-items:flex-end; padding:20px; }
-    .gallery-item:hover .gallery-item-overlay { opacity:1; }
-    .gallery-item-info { }
-    .gallery-item-caption { font-family:'Newsreader',serif; font-size:16px; font-weight:600; color:var(--white); line-height:1.2; margin-bottom:4px; }
-    .gallery-item-community { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); font-weight:600; }
-    .gallery-item-cat { position:absolute; top:14px; left:14px; font-size:8px; letter-spacing:0.15em; text-transform:uppercase; font-weight:700; padding:4px 10px; background:rgba(0,0,0,0.6); color:rgba(255,255,255,0.8); backdrop-filter:blur(4px); }
-    .gallery-featured-badge { position:absolute; top:14px; right:14px; font-size:8px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; padding:4px 10px; background:var(--gold); color:var(--black); }
-
-    /* Empty state */
-    .gallery-empty { text-align:center; padding:100px 40px; border:2px dashed rgba(0,0,0,0.1); background:var(--white); }
-    .gallery-empty-title { font-family:'Newsreader',serif; font-size:32px; font-weight:300; color:var(--black); margin-bottom:12px; }
-    .gallery-empty-desc { font-size:13px; color:var(--text-muted); line-height:1.8; max-width:400px; margin:0 auto; }
-
-    /* ─── LIGHTBOX ─── */
-    .lightbox { position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.95); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s; }
-    .lightbox.active { opacity:1; pointer-events:all; }
-    .lightbox-inner { position:relative; max-width:90vw; max-height:90vh; display:flex; flex-direction:column; align-items:center; }
-    .lightbox-img { max-width:100%; max-height:80vh; object-fit:contain; display:block; }
-    .lightbox-caption { margin-top:16px; text-align:center; }
-    .lightbox-caption-title { font-family:'Newsreader',serif; font-size:22px; font-weight:600; color:var(--white); margin-bottom:4px; }
-    .lightbox-caption-sub { font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); }
-    .lightbox-close { position:fixed; top:24px; right:30px; width:44px; height:44px; border:1px solid rgba(255,255,255,0.2); background:none; color:rgba(255,255,255,0.6); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s; z-index:10; }
-    .lightbox-close:hover { border-color:var(--gold); color:var(--gold); }
-    .lightbox-nav { position:fixed; top:50%; transform:translateY(-50%); width:48px; height:48px; border:1px solid rgba(255,255,255,0.2); background:none; color:rgba(255,255,255,0.6); font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s; z-index:10; }
-    .lightbox-nav:hover { border-color:var(--gold); color:var(--gold); }
-    .lightbox-prev { left:20px; }
-    .lightbox-next { right:20px; }
-    .lightbox-counter { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); font-size:10px; letter-spacing:0.2em; color:rgba(255,255,255,0.4); text-transform:uppercase; }
-
-    /* ─── HOW TO ADD PHOTOS BANNER ─── */
-    .add-photos-banner { background:var(--near-black); border:1px solid rgba(184,146,42,0.2); margin:0 60px 48px; padding:28px 36px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-    .add-photos-text h3 { font-family:'Newsreader',serif; font-size:22px; font-weight:600; color:var(--white); margin-bottom:6px; }
-    .add-photos-text p { font-size:12px; color:rgba(255,255,255,0.45); line-height:1.7; max-width:500px; }
-    .add-photos-steps { display:flex; gap:24px; flex-wrap:wrap; }
-    .add-step { display:flex; align-items:flex-start; gap:10px; }
-    .add-step-num { width:24px; height:24px; background:var(--gold); color:var(--black); font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .add-step-text { font-size:11px; color:rgba(255,255,255,0.5); line-height:1.6; max-width:140px; }
-    .add-step-text strong { color:rgba(255,255,255,0.8); display:block; font-size:11px; margin-bottom:2px; }
-    @media (max-width:768px) { .add-photos-banner { margin:0 30px 40px; padding:20px 24px; } .gallery-section { padding:40px 30px 80px; } }
-    @media (max-width:560px) { .gallery-grid { columns:1; } .add-photos-steps { flex-direction:column; } }
-
-    /* ─── FOOTER ─── */
-    footer { background:var(--black); padding:40px 60px; border-top:1px solid rgba(184,146,42,0.15); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
-    .footer-copy { font-size:12px; color:rgba(255,255,255,0.3); }
-    .footer-copy span { color:var(--gold); }
-    @media (max-width:768px) { footer { padding:32px 30px; } }
+  <meta name="description" content="Explore EverStone Homes exteriors, interiors, finish details and neighborhoods in Ankeny, Iowa.">
+  <link rel="canonical" href="https://www.everstoneiowa.com/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EverStone Homes">
+  <meta property="og:title" content="Gallery – EverStone Homes">
+  <meta property="og:url" content="https://www.everstoneiowa.com/gallery.html">
+  <meta property="og:description" content="Explore EverStone Homes exteriors, interiors, finish details and neighborhoods in Ankeny, Iowa.">
+  <meta property="og:image" content="https://www.everstoneiowa.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gallery – EverStone Homes">
+  <meta name="twitter:description" content="Explore EverStone Homes exteriors, interiors, finish details and neighborhoods in Ankeny, Iowa.">
+  <meta name="twitter:image" content="https://www.everstoneiowa.com/og-image.jpg">
   
-    /* ─── ACCESSIBILITY FLOOR ─── */
-    html { color-scheme: dark; }
-    a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: rgba(184,146,42,0.15); }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    :is(h1,h2,h3,section,[id]) { scroll-margin-top: 110px; }
-    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 999; background: var(--gold); color: #111; padding: 12px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
-    .skip-link:focus { left: 12px; top: 12px; }
-    .modal-overlay, .lightbox, .mobile-menu { overscroll-behavior: contain; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-    h1, h2, h3, .hero-title, .section-title { text-wrap: balance; }
-    .home-spec-val, .modal-price-val, .price, .filter-count, .stat-num { font-variant-numeric: tabular-nums; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-    }
-  </style>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/Lora_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  
+  <link rel="stylesheet" href="site.css">
+  <script src="gallery-data.js" defer></script><script src="site.js" defer></script><script src="photos.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip" href="#main-content">Skip to main content</a>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.7 3H4.6C3.4 3 2.8 4 3 5.2c1 8.2 7.6 14.8 15.8 15.8 1.2.2 2.2-.4 2.2-1.6v-3.1c0-.9-.6-1.4-1.4-1.6l-3.1-.8c-.6-.1-1.2 0-1.6.5l-1.5 1.5a15 15 0 0 1-5.3-5.3l1.5-1.5c.5-.4.6-1 .5-1.6l-.8-3.1C9.1 3.6 8.6 3 7.7 3Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8c0-.6.7-.9 1.2-.6l11 7.2c.5.3.5.9 0 1.2l-11 7.2c-.5.3-1.2 0-1.2-.6Z" stroke="none" fill="currentColor"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx=".7"/><rect x="14" y="3" width="7" height="7" rx=".7"/><rect x="3" y="14" width="7" height="7" rx=".7"/><rect x="14" y="14" width="7" height="7" rx=".7"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 19V9m20 10v-6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v3h20M4 11V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v5M7 11V9h4v2m2 0V9h4v2"/></symbol><symbol id="i-bath" viewBox="0 0 24 24"><path d="M2 12h20M4 12V5a2 2 0 0 1 4 0v1m-2 1 4 0M3 12l1 4a4 4 0 0 0 4 3h8a4 4 0 0 0 4-3l1-4M7 19l-1 2m11-2 1 2"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M10 3H3v7m11-7h7v7M3 14v7h7m11-7v7h-7M3 21l7-7m4-4 7-7"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M3 12l2-6q.3-1 1.5-1h11Q19 5 19 6l2 6v7h-3v-2H6v2H3zM3 11h18m-15 3h2m8 0h2M2 9h2m16 0h2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol></svg>
+<header class="mast">
+ <div class="wrap mast-inner">
+   <a class="logo" href="index.html"><img width="403" height="240" src="everstone-logo-email.png" alt="EverStone Homes"></a>
+   <nav aria-label="Main" id="navigation"><a href="index.html">Home</a><a href="available-homes.html">Available Homes</a><a href="build-process.html">Our Process</a><a href="gallery.html" aria-current="page">Gallery</a><a href="about.html">About</a><a class="mobile-contact" href="index.html#contact">Contact Us</a></nav>
+   <div class="quick">
+    <a class="phone-link" href="tel:+15157711924" aria-label="Call EverStone at 515-771-1924"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span>(515) 771-1924</span></a>
+    <a class="btn" href="index.html#contact">Contact Us</a>
+    <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+   </div>
+ </div>
+</header>
+<main id="main-content" tabindex="-1">
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="index.html" class="nav-logo">
-    <img src="everstone-logo.jpg" alt="EverStone Homes" width="1254" height="1254" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="available-homes.html">Available Homes</a></li>
-    <li><a href="gallery.html" class="nav-active">Gallery</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="index.html#contact" class="nav-cta">Contact Us</a></li>
-  </ul>
-  <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="available-homes.html">Available Homes</a>
-  <a href="gallery.html">Gallery</a>
-  <a href="about.html">About</a>
-  <a href="index.html#contact" class="nav-cta">Contact Us</a>
-</div>
-
-<!-- HERO -->
-<div class="page-hero" id="main-content">
-  <div class="hero-tag">Our Work</div>
-  <h1>Gallery &amp; <em>Progress</em></h1>
-  <div class="gold-divider"></div>
-  <p>Every build documented, from ground breaking to the moment a family gets their keys. Watch EverStone Homes grow.</p>
-</div>
-
-<!-- FILTER BAR -->
-<div class="filter-bar" id="filterBar">
-  <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" onclick="setFilter('all',this)">
-    All Photos <span class="filter-count" id="count-all">0</span>
-  </button>
-  <button class="filter-btn" type="button" data-filter="exterior" aria-pressed="false" onclick="setFilter('exterior',this)">
-    Exterior <span class="filter-count" id="count-exterior">0</span>
-  </button>
-  <button class="filter-btn" type="button" data-filter="interior" aria-pressed="false" onclick="setFilter('interior',this)">
-    Interior <span class="filter-count" id="count-interior">0</span>
-  </button>
-  <button class="filter-btn" type="button" data-filter="construction" aria-pressed="false" onclick="setFilter('construction',this)">
-    Construction <span class="filter-count" id="count-construction">0</span>
-  </button>
-  <button class="filter-btn" type="button" data-filter="community" aria-pressed="false" onclick="setFilter('community',this)">
-    Community <span class="filter-count" id="count-community">0</span>
-  </button>
-  <button class="filter-btn" type="button" data-filter="detail" aria-pressed="false" onclick="setFilter('detail',this)">
-    Details <span class="filter-count" id="count-detail">0</span>
-  </button>
-</div>
-
-
-<!-- GALLERY GRID -->
-<div class="gallery-section">
-  <div class="gallery-count" id="galleryCount" role="status" aria-live="polite"></div>
-  <div class="gallery-grid" id="galleryGrid"></div>
-</div>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onclick="lightboxClickOutside(event)">
-  <button class="lightbox-close" type="button" data-autofocus onclick="closeLightbox()" aria-label="Close photo viewer">✕</button>
-  <button class="lightbox-nav lightbox-prev" type="button" onclick="lightboxNav(-1)" aria-label="Previous photo">&#8249;</button>
-  <button class="lightbox-nav lightbox-next" type="button" onclick="lightboxNav(1)" aria-label="Next photo">&#8250;</button>
-  <div class="lightbox-inner">
-    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-    <div class="lightbox-caption">
-      <div class="lightbox-caption-title" id="lightboxCaption"></div>
-      <div class="lightbox-caption-sub" id="lightboxCommunity"></div>
-    </div>
-  </div>
-  <div class="lightbox-counter" id="lightboxCounter"></div>
-</div>
-
+<section class="wrap pad directory">
+ <div class="eyebrow">Our Work</div>
+ <h1>Gallery &amp; <em>Progress</em></h1>
+ <p class="lead">Every build documented, from groundbreaking to the moment a family gets their keys. Watch EverStone Homes grow.</p>
+ <div class="filters" aria-label="Filter by photo category" role="group"></div>
+ <p class="counter" id="gallery-count" role="status"></p>
+ <div id="gallery-grid" class="gallery-grid"></div>
+ <noscript>Enable JavaScript to browse the gallery.</noscript>
+</section>
+<section class="dark pad cta"><div class="wrap"><div class="eyebrow">Ready to Get Started?</div><h2>Let’s build your <em>next home.</em></h2>
+ <div class="actions"><a class="btn gold" href="index.html#contact">Contact Us</a><a class="btn stroke" href="available-homes.html">View Available Homes</a></div></div></section>
+</main>
 <footer>
-  <div class="footer-copy">© 2026 <span>EverStone Homes</span>. Ankeny, Iowa. All rights reserved.</div>
-  <div style="font-size:11px; color:rgba(255,255,255,0.25);">EverStoneIowa@gmail.com &nbsp;·&nbsp; 515-771-1924</div>
+ <div class="wrap">
+  <div class="footer-top"><a class="logo" href="index.html"><img width="403" height="240" src="everstone-logo-email.png" alt="EverStone Homes"></a><nav aria-label="Footer"><a href="index.html">Home</a><a href="available-homes.html">Available Homes</a><a href="build-process.html">Our Process</a><a href="gallery.html" aria-current="page">Gallery</a><a href="about.html">About</a><a class="contact-link" href="index.html#contact">Contact</a></nav><div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61590327745033" target="_blank" rel="noopener noreferrer" aria-label="EverStone Homes on Facebook">
+          <svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/everstoneiowa/" target="_blank" rel="noopener noreferrer" aria-label="EverStone Homes on Instagram">
+          <svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+      </div></div>
+  <div class="fine-print"><span>© 2026 EverStone Homes. Ankeny, Iowa. All rights reserved.</span><div><a href="mailto:EverStoneIowa@gmail.com">EverStoneIowa@gmail.com</a><a href="tel:+15157711924">515-771-1924</a></div></div>
+ </div>
 </footer>
 
-<!-- Shared dialog focus management -->
-<script>
-(function () {
-  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  let lastFocused = null;
-  let trapped = null;
+<dialog class="viewer" id="photos" aria-label="Photo viewer">
+  <button type="button" class="round close" aria-label="Close photo viewer" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  <div class="viewer-content">
+    <img class="zoom" alt="">
+    <div class="viewer-bar">
+      <div class="caption" aria-live="polite"><strong></strong><div></div></div>
+      <div class="controls"><button type="button" class="round left" aria-label="Previous photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><span class="position"></span><button type="button" class="round right" aria-label="Next photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></div>
+    </div>
+  </div>
+</dialog>
 
-  function onKey(e) {
-    if (!trapped || e.key !== 'Tab') return;
-    const items = [...trapped.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
-    if (!items.length) return;
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
 
-  window.trapFocus = function (el) {
-    lastFocused = document.activeElement;
-    trapped = el;
-    document.addEventListener('keydown', onKey, true);
-    const target = el.querySelector('[data-autofocus]') || el.querySelector(FOCUSABLE);
-    if (target) target.focus();
-  };
-
-  window.releaseFocus = function () {
-    document.removeEventListener('keydown', onKey, true);
-    trapped = null;
-    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    lastFocused = null;
-  };
-})();
-</script>
-
-<script>
-  // ── NAV SCROLL ──
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').style.height = window.scrollY > 60 ? '64px' : '80px';
-    const mm = document.getElementById('mobileMenu');
-    if (mm) mm.style.top = window.scrollY > 60 ? '64px' : '80px';
-  });
-  function toggleMenu() {
-  const _btn = document.querySelector('.hamburger');
-  setTimeout(() => {
-    if (!_btn) return;
-    const mm = document.getElementById('mobileMenu');
-    const open = mm.classList.contains('active') || getComputedStyle(mm).display !== 'none';
-    _btn.setAttribute('aria-expanded', String(open));
-    _btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }, 0);
-    const m = document.getElementById('mobileMenu');
-    m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
-  }
-
-  // ── CATEGORY LABELS ──
-  const CAT_LABELS = {
-    exterior: 'Exterior', interior: 'Interior',
-    construction: 'Construction', community: 'Community', detail: 'Detail'
-  };
-
-  let currentFilter = 'all';
-  let filteredPhotos = [];
-  let lightboxIndex = 0;
-
-  // ── UPDATE FILTER COUNTS ──
-  function updateCounts() {
-    const cats = ['exterior','interior','construction','community','detail'];
-    document.getElementById('count-all').textContent = EVERSTONE_GALLERY.length;
-    cats.forEach(c => {
-      const el = document.getElementById('count-' + c);
-      if (el) el.textContent = EVERSTONE_GALLERY.filter(p => p.category === c).length;
-    });
-  }
-
-  // ── RENDER GRID ──
-  function renderGrid(filter) {
-    currentFilter = filter;
-    filteredPhotos = filter === 'all'
-      ? [...EVERSTONE_GALLERY]
-      : EVERSTONE_GALLERY.filter(p => p.category === filter);
-
-    const grid = document.getElementById('galleryGrid');
-    const count = document.getElementById('galleryCount');
-
-    count.innerHTML = `Showing <span>${filteredPhotos.length}</span> photo${filteredPhotos.length !== 1 ? 's' : ''}`;
-
-    if (!filteredPhotos.length) {
-      grid.innerHTML = `
-        <div class="gallery-empty">
-          <div class="gallery-empty-title">No Photos Yet</div>
-          <p class="gallery-empty-desc">Photos in this category will appear here once added to gallery-data.js.</p>
-        </div>`;
-      return;
-    }
-
-    grid.innerHTML = filteredPhotos.map((p, i) => `
-      <button type="button" class="gallery-item" onclick="openLightbox(${i})" aria-label="Open photo: ${p.caption}, ${p.community}">
-        <img src="${p.src}" alt="${p.caption}"${p.width && p.height ? ` width="${p.width}" height="${p.height}"` : ''} loading="lazy" />
-        <div class="gallery-item-overlay">
-          <div class="gallery-item-info">
-            <div class="gallery-item-caption">${p.caption}</div>
-            <div class="gallery-item-community">${p.community}</div>
-          </div>
-        </div>
-        <div class="gallery-item-cat">${CAT_LABELS[p.category] || p.category}</div>
-        ${p.featured ? '<div class="gallery-featured-badge">Featured</div>' : ''}
-      </button>`).join('');
-  }
-
-  function setFilter(filter, btn) {
-    activateFilter(filter, btn);
-    const url = new URL(window.location);
-    if (filter === 'all') url.searchParams.delete('category');
-    else url.searchParams.set('category', filter);
-    history.pushState({ filter }, '', url);
-  }
-
-  function activateFilter(filter, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-pressed', 'false');
-    });
-    const target = btn || document.querySelector(`.filter-btn[data-filter="${filter}"]`) || document.querySelector('.filter-btn');
-    target.classList.add('active');
-    target.setAttribute('aria-pressed', 'true');
-    renderGrid(filter);
-  }
-
-  function applyFilterFromUrl() {
-    const filter = new URLSearchParams(window.location.search).get('category') || 'all';
-    activateFilter(filter, null);
-  }
-
-  window.addEventListener('popstate', applyFilterFromUrl);
-
-  // ── LIGHTBOX ──
-  function openLightbox(index) {
-    lightboxIndex = index;
-    showLightboxPhoto();
-    const lb = document.getElementById('lightbox');
-    lb.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    trapFocus(lb);
-  }
-
-  function showLightboxPhoto() {
-    const p = filteredPhotos[lightboxIndex];
-    document.getElementById('lightboxImg').src = p.src;
-    document.getElementById('lightboxImg').alt = p.caption;
-    document.getElementById('lightboxCaption').textContent = p.caption;
-    document.getElementById('lightboxCommunity').textContent = p.community + ' · ' + (CAT_LABELS[p.category] || p.category);
-    document.getElementById('lightboxCounter').textContent = (lightboxIndex + 1) + ' / ' + filteredPhotos.length;
-  }
-
-  function closeLightbox() {
-    const lb = document.getElementById('lightbox');
-    if (!lb.classList.contains('active')) return;
-    lb.classList.remove('active');
-    document.body.style.overflow = '';
-    releaseFocus();
-  }
-
-  function lightboxNav(dir) {
-    lightboxIndex = (lightboxIndex + dir + filteredPhotos.length) % filteredPhotos.length;
-    showLightboxPhoto();
-  }
-
-  function lightboxClickOutside(e) {
-    if (e.target === document.getElementById('lightbox')) closeLightbox();
-  }
-
-  // Keyboard nav
-  document.addEventListener('keydown', e => {
-    if (!document.getElementById('lightbox').classList.contains('active')) return;
-    if (e.key === 'ArrowLeft') lightboxNav(-1);
-    if (e.key === 'ArrowRight') lightboxNav(1);
-    if (e.key === 'Escape') closeLightbox();
-  });
-
-  // ── INIT ──
-  updateCounts();
-  applyFilterFromUrl();
-</script>
 </body>
 </html>

@@ -1,28 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#121613" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b24">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com; frame-src 'none'; object-src 'none'; base-uri 'self'">
   <title>EverStone Homes – Built to Last</title>
-  <meta name="description" content="EverStone Homes is a locally owned new home builder in central Iowa. Now building at The Crossings at Deer Creek in Ankeny. Quality single-family homes built on honesty, punctuality, and craftsmanship." />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.everstoneiowa.com/" />
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.everstoneiowa.com/" />
-  <meta property="og:title" content="EverStone Homes – Built to Last" />
-  <meta property="og:description" content="Locally owned home builder in Ankeny, Iowa. Now building at The Crossings at Deer Creek. Quality single-family homes." />
-  <meta property="og:image" content="https://www.everstoneiowa.com/og-image.jpg" />
-  <meta property="og:site_name" content="EverStone Homes" />
-  <!-- Twitter/X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="EverStone Homes – Built to Last" />
-  <meta name="twitter:description" content="Locally owned home builder in Ankeny, Iowa. Now building at The Crossings at Deer Creek." />
-  <meta name="twitter:image" content="https://www.everstoneiowa.com/og-image.jpg" />
-  <!-- JSON-LD Structured Data -->
+  <meta name="description" content="EverStone Homes is a locally owned new home builder in central Iowa. Now building at The Crossings at Deer Creek in Ankeny. Quality single-family homes built on honesty, punctuality, and craftsmanship.">
+  <link rel="canonical" href="https://www.everstoneiowa.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EverStone Homes">
+  <meta property="og:title" content="EverStone Homes – Built to Last">
+  <meta property="og:url" content="https://www.everstoneiowa.com/">
+  <meta property="og:description" content="EverStone Homes is a locally owned new home builder in central Iowa. Now building at The Crossings at Deer Creek in Ankeny. Quality single-family homes built on honesty, punctuality, and craftsmanship.">
+  <meta property="og:image" content="https://www.everstoneiowa.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EverStone Homes – Built to Last">
+  <meta name="twitter:description" content="EverStone Homes is a locally owned new home builder in central Iowa. Now building at The Crossings at Deer Creek in Ankeny. Quality single-family homes built on honesty, punctuality, and craftsmanship.">
+  <meta name="twitter:image" content="https://www.everstoneiowa.com/og-image.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,1333 +49,176 @@
     ]
   }
   </script>
-  <!-- ─── Content Security Policy ─────────────────────────────────────────
-       Restricts what scripts, styles, and resources the browser will load.
-       Only trusted origins are whitelisted - everything else is blocked.
-  ──────────────────────────────────────────────────────────────────────── -->
-  <meta http-equiv="Content-Security-Policy"
-    content="
-      default-src 'self';
-      script-src  'self' 'unsafe-inline'
-                  https://unpkg.com
-                  https://api.emailjs.com;
-      style-src   'self' 'unsafe-inline'
-                  https://fonts.googleapis.com
-                  https://fonts.gstatic.com
-                  https://unpkg.com;
-      font-src    'self'
-                  https://fonts.gstatic.com;
-      img-src     'self' data: https:
-                  https://*.tile.openstreetmap.org;
-      connect-src 'self'
-                  https://api.emailjs.com;
-      frame-src   'none';
-      object-src  'none';
-    ">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://photos.zillowstatic.com" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,300;1,6..72,400;1,6..72,600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- EmailJS 4.4.1 - self-hosted (official npm package) so no third-party CDN can tamper with it -->
-  <script src="emailjs-4.4.1.min.js"></script>
-  <!-- Shared dialog focus management -->
-<script>
-(function () {
-  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  let lastFocused = null;
-  let trapped = null;
-
-  function onKey(e) {
-    if (!trapped || e.key !== 'Tab') return;
-    const items = [...trapped.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
-    if (!items.length) return;
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-
-  window.trapFocus = function (el) {
-    lastFocused = document.activeElement;
-    trapped = el;
-    document.addEventListener('keydown', onKey, true);
-    const target = el.querySelector('[data-autofocus]') || el.querySelector(FOCUSABLE);
-    if (target) target.focus();
-  };
-
-  window.releaseFocus = function () {
-    document.removeEventListener('keydown', onKey, true);
-    trapped = null;
-    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    lastFocused = null;
-  };
-})();
-</script>
-
-<script>if (typeof emailjs !== 'undefined') emailjs.init('0VR79h-0rXc02KbzC');</script>
-  <style>
-    :root {
-      --gold: #b8922a;
-      --gold-light: #d4aa4a;
-      --gold-dark: #8a6a1a;
-      --black: #111613;
-      --near-black: #151b17;
-      --dark: #1a211c;
-      --charcoal: #2a322c;
-      --white: #ffffff;
-      --off-white: #f1ede3;
-      --text-muted: #7f7767;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Hanken Grotesk', sans-serif; background: var(--off-white); color: var(--black); overflow-x: hidden; }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 201;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 60px; height: 88px;
-      background: transparent;
-      border-bottom: 1px solid transparent;
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-    }
-    nav.scrolled {
-      height: 64px;
-      background: rgba(13,18,15,0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(184,146,42,0.2);
-    }
-    .nav-logo { display: flex; align-items: center; text-decoration: none; }
-    .nav-logo img { height: 52px; width: auto; display: block; }
-    .nav-links { display: flex; gap: 40px; list-style: none; }
-    .nav-links a { text-decoration: none; color: rgba(255,255,255,0.75); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; position: relative; }
-    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; }
-    .nav-links a:hover { color: var(--gold-light); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-    .nav-cta { background: var(--gold); color: var(--black) !important; padding: 10px 24px; font-weight: 600 !important; }
-    .nav-cta:hover { background: var(--gold-light); color: var(--black) !important; }
-    .nav-cta::after { display: none !important; }
-
-    /* ─── HERO ─── */
-    #home { min-height: 100vh; background: var(--black); position: relative; overflow: hidden; display: flex; align-items: center; }
-    .hero-photo { position: absolute; inset: 0; }
-    .hero-photo img, .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; filter: saturate(0.82) contrast(1.02); }
-    .hero-video { position: absolute; inset: 0; }
-    @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
-
-    /* ─── VIDEO TOUR ─── */
-    #video-tour { padding: 120px 0; background: var(--black); }
-    #video-tour .section-title, #video-tour .section-desc { color: var(--white); }
-    #video-tour .section-desc { color: rgba(255,255,255,0.6); }
-    .tour-video-wrap { position: relative; aspect-ratio: 16/9; background: #000; border: 1px solid rgba(184,146,42,0.25); }
-    .tour-video-wrap video { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .tour-meta { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 24px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
-    .tour-meta strong { color: var(--gold); font-weight: 600; }
-    @media (max-width: 700px) { #video-tour { padding: 80px 0; } }
-    .hero-scrim { position: absolute; inset: 0; background:
-      linear-gradient(100deg, rgba(13,18,15,0.94) 0%, rgba(13,18,15,0.82) 34%, rgba(13,18,15,0.42) 62%, rgba(13,18,15,0.28) 100%),
-      linear-gradient(to top, rgba(13,18,15,0.9) 0%, transparent 32%),
-      linear-gradient(to bottom, rgba(13,18,15,0.72) 0%, transparent 22%); }
-    .hero-content { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 120px 60px 80px; display: grid; grid-template-columns: 1fr; align-items: center; width: 100%; }
-    .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 28px; }
-    .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
-    .hero-title { font-family: 'Newsreader', serif; font-size: clamp(52px, 6vw, 88px); font-weight: 300; line-height: 1.0; color: var(--white); margin-bottom: 28px; }
-    .hero-title em { font-style: italic; color: var(--gold); }
-    .hero-title strong { font-weight: 700; }
-    .hero-desc { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 440px; margin-bottom: 44px; font-weight: 300; }
-    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-
-    /* ─── SECTION SHARED ─── */
-    section { position: relative; }
-    .section-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
-    .section-header { margin-bottom: 64px; }
-    .section-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
-    .section-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
-    .section-title { font-family: 'Newsreader', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; line-height: 1.1; color: var(--black); }
-    .section-title.light { color: var(--white); }
-    .section-title em { font-style: italic; color: var(--gold); }
-    .section-desc { font-size: 14px; line-height: 1.8; color: var(--text-muted); max-width: 540px; margin-top: 16px; font-weight: 300; }
-    .section-desc.light { color: rgba(255,255,255,0.5); }
-    /* Stone-coursing strata mark - stacked like ledger stone */
-    .gold-divider { width: 68px; height: 12px; background: none; position: relative; margin: 20px 0; }
-    .gold-divider::before { content: ''; position: absolute; top: 0; left: 0; width: 68px; height: 2px; background: var(--gold); }
-    .gold-divider::after { content: ''; position: absolute; top: 5px; left: 12px; width: 42px; height: 2px; background: rgba(184,146,42,0.55);
-      box-shadow: 12px 5px 0 -0.5px rgba(184,146,42,0.3); }
-
-    /* ─── COMING SOON BANNER ─── */
-    .coming-soon-banner {
-      background: rgba(184,146,42,0.08); border: 1px solid rgba(184,146,42,0.25);
-      padding: 20px 32px; display: flex; align-items: center; gap: 20px;
-      margin-bottom: 56px;
-    }
-    .csb-icon { color: var(--gold); flex-shrink: 0; }
-    .csb-text { font-size: 13px; line-height: 1.6; color: var(--text-muted); }
-    .csb-text strong { color: var(--black); display: block; margin-bottom: 2px; font-size: 14px; }
-
-    /* ─── AVAILABLE HOMES / COMING SOON HOMES ─── */
-    #available-homes { padding: 120px 0; background: var(--off-white); }
-
-    .homes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-
-    .btn-primary { background: var(--gold); color: var(--black); padding: 15px 36px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; text-decoration: none; transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s; border: none; cursor: pointer; display: inline-block; font-family: 'Hanken Grotesk', sans-serif; }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(184,146,42,0.3); }
-    .btn-ghost { border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.75); padding: 14px 36px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s; display: inline-block; }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-    /* Founding badge */
-    .founding-badge {
-      display: inline-flex; align-items: center; gap: 12px;
-      border: 1px solid rgba(184,146,42,0.3); padding: 14px 20px;
-      margin-top: 48px; background: rgba(184,146,42,0.05);
-    }
-    .founding-badge-icon { color: var(--gold); }
-    .founding-badge-text { font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.5); }
-    .founding-badge-text strong { color: var(--gold-light); display: block; font-size: 12px; margin-bottom: 2px; }
-
-    .btn-card { background: var(--black); color: var(--gold); padding: 12px 24px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; border: none; cursor: pointer; transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, opacity 0.25s; text-decoration: none; display: inline-block; font-family: 'Hanken Grotesk', sans-serif; }
-    .btn-card:hover { background: var(--gold); color: var(--black); }
-
-    /* No homes yet state */
-    .no-homes-state {
-      grid-column: span 2; text-align: center; padding: 80px 40px;
-      border: 2px dashed rgba(0,0,0,0.1); background: var(--white);
-    }
-    .no-homes-icon { color: var(--gold); margin-bottom: 20px; }
-    .no-homes-title { font-family: 'Newsreader', serif; font-size: 32px; font-weight: 300; color: var(--black); margin-bottom: 12px; }
-    .no-homes-desc { font-size: 14px; color: var(--text-muted); max-width: 480px; margin: 0 auto 28px; line-height: 1.8; font-weight: 300; }
-
-    /* ─── HOMEPAGE AVAILABLE HOMES ─── */
-    #homepage-homes { padding: 120px 0; background: var(--white); }
-    .hp-homes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .hp-home-card { display: block; text-decoration: none; color: inherit; background: var(--off-white); border: 1px solid rgba(0,0,0,0.07); overflow: hidden; transition: background-color 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.35s, opacity 0.35s; cursor: pointer; }
-    .hp-home-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-color: rgba(184,146,42,0.3); }
-    .hp-home-card-img { height: 210px; position: relative; overflow: hidden; background: var(--charcoal); display: flex; align-items: center; justify-content: center; }
-    .hp-home-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
-    .hp-home-card:hover .hp-home-card-img img { transform: scale(1.04); }
-    .hp-status-badge { position: absolute; top: 14px; left: 14px; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; padding: 5px 12px; }
-    .hp-badge-available { background: rgba(184,146,42,0.92); color: var(--black); }
-    .hp-badge-construction { background: rgba(30,90,30,0.9); color: #fff; }
-    .hp-badge-coming { background: rgba(40,40,40,0.85); color: rgba(255,255,255,0.8); }
-    .hp-home-card-body { padding: 22px; }
-    .hp-home-community { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hp-home-address { font-family: 'Newsreader', serif; font-size: 22px; font-weight: 600; color: var(--black); margin-bottom: 4px; line-height: 1.2; }
-    .hp-home-price { font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 16px; }
-    .hp-home-specs { display: flex; padding: 12px 0; border-top: 1px solid rgba(0,0,0,0.07); border-bottom: 1px solid rgba(0,0,0,0.07); margin-bottom: 16px; }
-    .hp-spec { flex: 1; text-align: center; border-right: 1px solid rgba(0,0,0,0.07); }
-    .hp-spec:last-child { border-right: none; }
-    .hp-spec-val { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 600; color: var(--black); }
-    .hp-spec-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 1px; }
-    .hp-home-footer { display: flex; align-items: center; justify-content: space-between; }
-    .hp-home-city { font-size: 11px; color: var(--text-muted); }
-    .hp-no-homes { text-align: center; padding: 64px 40px; border: 2px dashed rgba(0,0,0,0.09); grid-column: span 3; background: var(--off-white); }
-    .hp-no-homes p { font-size: 14px; color: var(--text-muted); line-height: 1.8; font-weight: 300; max-width: 420px; margin: 12px auto 24px; }
-    .hp-no-homes-title { font-family: 'Newsreader', serif; font-size: 28px; font-weight: 300; color: var(--black); }
-
-    /* ─── WHY EVERSTONE ─── */
-    #why-everstone { padding: 120px 0; background: var(--white); }
-    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
-    .why-card {
-      background: var(--off-white); padding: 44px 36px; position: relative; overflow: hidden;
-      border: 1px solid rgba(0,0,0,0.06); transition: border-color 0.3s, transform 0.3s;
-    }
-    .why-card:hover { border-color: rgba(184,146,42,0.3); transform: translateY(-4px); }
-    .why-card-number {
-      font-family: 'Newsreader', serif; font-size: 80px; font-weight: 700;
-      color: rgba(184,146,42,0.08); position: absolute; top: 12px; right: 20px;
-      line-height: 1; pointer-events: none;
-    }
-    .why-card-icon { color: var(--gold); margin-bottom: 22px; }
-    .why-card-title { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 600; color: var(--black); margin-bottom: 14px; line-height: 1.2; }
-    .why-card-desc { font-size: 13px; line-height: 1.85; color: var(--text-muted); font-weight: 300; }
-    .why-bottom { margin-top: 64px; background: var(--black); padding: 48px 56px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
-    .why-bottom-text { font-family: 'Newsreader', serif; font-size: clamp(22px, 3vw, 32px); font-weight: 300; color: var(--white); line-height: 1.4; max-width: 600px; }
-    .why-bottom-text em { font-style: italic; color: var(--gold); }
-    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } .why-bottom { padding: 36px 30px; } }
-
-    /* ─── GALLERY GRID (live photos) ─── */
-    .hp-gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .hp-gallery-item { display:block; text-decoration:none; color:inherit; position:relative; overflow:hidden; cursor:pointer; background:var(--charcoal); aspect-ratio:4/3; }
-    .hp-gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease; }
-    .hp-gallery-item:hover img { transform:scale(1.05); }
-    .hp-gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%); opacity:0; transition:opacity 0.3s; display:flex; align-items:flex-end; padding:16px; }
-    .hp-gallery-item:hover .hp-gallery-overlay { opacity:1; }
-    .hp-gallery-caption { font-family:'Newsreader',serif; font-size:15px; font-weight:600; color:#fff; line-height:1.2; }
-    .hp-gallery-sub { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-top:3px; }
-    .hp-gallery-placeholder { background:linear-gradient(135deg,#e6e0d2 0%,#d9d2c1 100%); display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; }
-    .hp-gallery-placeholder svg { opacity:0.15; }
-    .hp-gallery-placeholder-label { position:absolute; bottom:12px; left:0; right:0; text-align:center; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(0,0,0,0.3); font-weight:600; }
-    .gallery-refresh-note { font-size:11px; color:var(--text-muted); margin-top:16px; text-align:center; }
-    @media (max-width:860px) { .hp-gallery-grid { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:560px) { .hp-gallery-grid { grid-template-columns:1fr; } }
-
-    /* ─── GALLERY ─── */
-    #gallery { padding: 120px 0; background: var(--off-white); }
-    .gallery-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 24px; }
-
-    /* Gallery coming soon state */
-    .gallery-coming-soon {
-      border: 2px dashed rgba(0,0,0,0.1); background: var(--white);
-      padding: 100px 40px; text-align: center;
-    }
-    .gcs-icon { color: var(--gold); margin-bottom: 24px; }
-    .gcs-title { font-family: 'Newsreader', serif; font-size: 36px; font-weight: 300; color: var(--black); margin-bottom: 16px; }
-    .gcs-desc { font-size: 14px; color: var(--text-muted); line-height: 1.8; max-width: 520px; margin: 0 auto 32px; font-weight: 300; }
-    .gcs-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(184,146,42,0.3); padding: 10px 20px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-
-    /* Placeholder grid for gallery */
-    .gallery-placeholder-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px;
-    }
-    .gallery-placeholder-cell {
-      background: linear-gradient(135deg, #e6e0d2 0%, #d9d2c1 100%);
-      display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
-    }
-    .gallery-placeholder-cell::after {
-      content: 'Photo Coming Soon'; position: absolute;
-      bottom: 12px; left: 12px; right: 12px;
-      font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
-      color: rgba(0,0,0,0.3); font-weight: 600; text-align: center;
-    }
-    .gpc-icon { opacity: 0.15; }
-
-    /* ─── CONTACT ─── */
-    #contact { padding: 120px 0; background: var(--black); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
-    .contact-detail { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .contact-detail:last-child { border-bottom: none; }
-    .contact-icon { width: 44px; height: 44px; border: 1px solid rgba(184,146,42,0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
-    .contact-detail-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
-    .contact-detail-value { font-family: 'Newsreader', serif; font-size: 20px; color: var(--white); font-weight: 400; }
-    .contact-detail-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 3px; }
-    .form-group { margin-bottom: 24px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .form-group label { display: block; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 10px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 300; padding: 14px 18px; transition: border-color 0.3s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(184,146,42,0.5); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
-    .form-group select option { background: var(--dark); }
-    .form-group input[aria-invalid="true"], .form-group textarea[aria-invalid="true"] { border-color: #c65b52; }
-    .field-error { display: none; font-size: 11px; color: #e08a82; margin-top: 7px; letter-spacing: 0.02em; }
-    .field-error.show { display: block; }
-    .form-submit { width: 100%; background: var(--gold); color: var(--black); padding: 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; border: none; cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s; margin-top: 8px; }
-    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-    /* ─── FOOTER ─── */
-    footer { background: var(--near-black); border-top: 1px solid rgba(184,146,42,0.15); padding: 60px 0 40px; }
-    .footer-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
-    .footer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; gap: 24px; }
-    .footer-links { display: flex; gap: 36px; list-style: none; flex-wrap: wrap; }
-    .footer-links a { text-decoration: none; color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--gold); }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-copy { font-size: 11px; color: rgba(255,255,255,0.25); }
-    .footer-copy span { color: var(--gold); }
-    .footer-social { display: flex; gap: 12px; align-items: center; }
-    .footer-social a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid rgba(184,146,42,0.25); color: rgba(255,255,255,0.45); transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, opacity 0.25s; text-decoration: none; }
-    .footer-social a:hover { border-color: var(--gold); color: var(--gold); background: rgba(184,146,42,0.08); }
-
-
-    /* ─── SCROLL ANIMATIONS ─── */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.15s; }
-    .reveal-delay-2 { transition-delay: 0.3s; }
-
-    /* ─── HAMBURGER ─── */
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s; }
-    .mobile-menu { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#121613; flex-direction:column; gap:0; z-index:200; overflow-y:auto; padding-top:80px; }
-    .mobile-menu a { display:block; padding:18px 30px; color:rgba(255,255,255,0.8) !important; text-decoration:none !important; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; border-bottom:1px solid rgba(255,255,255,0.07); transition:color 0.2s; font-family:'Hanken Grotesk',sans-serif; }
-    .mobile-menu a:hover { color:var(--gold) !important; }
-    .mobile-menu a.nav-cta { margin:24px 30px; text-align:center; background:var(--gold); color:var(--black) !important; padding:16px 24px; border-bottom:none; font-weight:700; }
-
-    @media (max-width: 1100px) {
-      nav { padding: 0 30px; }
-      .section-inner { padding: 0 30px; }
-      .hero-content { padding: 120px 30px 80px; gap: 40px; }
-      .footer-inner { padding: 0 30px; }
-      .hp-homes-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 60px; }
-      .homes-grid { grid-template-columns: 1fr; }
-      .no-homes-state { grid-column: span 1; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .hp-homes-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .hp-no-homes { grid-column: span 2; }
-    }
-    @media (max-width: 600px) {
-      .form-row { grid-template-columns: 1fr; }
-      .footer-top { flex-direction: column; text-align: center; }
-      .footer-bottom { flex-direction: column; }
-      .gallery-placeholder-grid { grid-template-columns: 1fr 1fr; }
-      .hp-homes-grid { grid-template-columns: 1fr; gap: 16px; }
-      .hp-no-homes { grid-column: span 1; }
-      #homepage-homes { padding: 80px 0; }
-      #homepage-homes .section-inner { padding: 0 20px; }
-      #homepage-homes .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
-      .hp-home-address { font-size: 20px; }
-    }
-
-    /* ─── HOME MAP SECTION ─── */
-    .map-section { background:var(--black); padding:72px 0 0; position:relative; z-index:1; isolation:isolate; }
-    .map-section-inner { max-width:1400px; margin:0 auto; padding:0 60px 0; }
-    .map-header { margin-bottom:36px; }
-    .map-tag { display:inline-flex; align-items:center; gap:10px; font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:16px; }
-    .map-tag::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
-    .map-title { font-family:'Newsreader',serif; font-size:clamp(28px,4vw,52px); font-weight:300; color:var(--white); line-height:1.08; margin-bottom:12px; }
-    .map-title em { font-style:italic; color:var(--gold); }
-    .map-desc { font-size:13px; line-height:1.8; color:rgba(255,255,255,0.45); max-width:500px; font-weight:300; }
-    .map-divider { width:68px; height:12px; background:none; position:relative; margin:20px 0; }
-    .map-divider::before { content:''; position:absolute; top:0; left:0; width:68px; height:2px; background:var(--gold); }
-    .map-divider::after { content:''; position:absolute; top:5px; left:12px; width:42px; height:2px; background:rgba(184,146,42,0.55); box-shadow:12px 5px 0 -0.5px rgba(184,146,42,0.3); }
-    .map-layout { display:block; }
-    .map-sidebar { display:none; }
-    .map-sidebar-header { padding:18px 20px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; }
-    .map-listing { padding:18px 20px; border-bottom:1px solid rgba(255,255,255,0.06); cursor:pointer; transition:background 0.2s; }
-    .map-listing:hover, .map-listing.active { background:rgba(184,146,42,0.08); }
-    .map-listing.active { border-left:2px solid var(--gold); }
-    .map-listing-community { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:4px; }
-    .map-listing-name { font-family:'Newsreader',serif; font-size:17px; font-weight:600; color:var(--white); margin-bottom:6px; line-height:1.2; }
-    .map-listing-price { font-family:'Newsreader',serif; font-size:20px; font-weight:700; color:var(--white); }
-    .map-listing-specs { display:flex; gap:14px; margin-top:8px; }
-    .map-listing-spec { font-size:10px; color:rgba(255,255,255,0.45); display:flex; align-items:center; gap:4px; }
-    .map-listing-spec strong { color:rgba(255,255,255,0.75); font-weight:600; }
-    .map-listing-badge { display:inline-block; font-size:8px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; padding:3px 8px; margin-bottom:6px; }
-    .map-container { position:relative; z-index:1; width:100%; }
-    #hpMap { width:100%; height:600px; }
-    @media (max-width:560px) { #hpMap { height:380px; } }
-    #hpMap .leaflet-pane { z-index:4 !important; }
-    #hpMap .leaflet-top, #hpMap .leaflet-bottom { z-index:5 !important; }
-    #hpMap .leaflet-popup-pane { z-index:6 !important; }
-    .map-zoom-controls { position:absolute; top:16px; right:16px; z-index:7; display:flex; flex-direction:column; gap:2px; }
-    .map-zoom-btn { width:32px; height:32px; background:#121814; border:1px solid rgba(184,146,42,0.3); color:var(--gold); font-size:18px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s; font-family:monospace; }
-    .map-zoom-btn:hover { background:rgba(184,146,42,0.15); }
-    .map-attribution { font-size:10px; color:rgba(255,255,255,0.2); text-align:right; padding:10px 60px 24px; background:var(--black); }
-    .map-attribution a { color:rgba(184,146,42,0.5); text-decoration:none; }
-    .leaflet-popup-content-wrapper { background:#121814 !important; border:1px solid rgba(184,146,42,0.4) !important; border-radius:0 !important; box-shadow:0 8px 32px rgba(0,0,0,0.6) !important; }
-    .leaflet-popup-tip { background:#121814 !important; }
-    .leaflet-popup-content { margin:0 !important; }
-    .map-popup { min-width:200px; }
-    .map-popup-img { width:100%; height:160px; overflow:hidden; background:#1a211c; }
-    .map-popup-img img { width:100%; height:100%; object-fit:cover; display:block; }
-    .map-popup-body { padding:16px 18px; }
-    .map-popup-community { font-size:8px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:4px; font-family:'Hanken Grotesk',sans-serif; }
-    .map-popup-name { font-family:'Newsreader',serif; font-size:16px; font-weight:600; color:#fff; margin-bottom:6px; line-height:1.2; }
-    .map-popup-price { font-family:'Newsreader',serif; font-size:20px; font-weight:700; color:#fff; margin-bottom:8px; }
-    .map-popup-specs { display:flex; gap:10px; margin-bottom:12px; }
-    .map-popup-spec { font-size:10px; color:rgba(255,255,255,0.5); font-family:'Hanken Grotesk',sans-serif; }
-    .map-popup-spec strong { color:rgba(255,255,255,0.8); display:block; font-family:'Newsreader',serif; font-size:14px; }
-    .map-popup-btn { display:block; text-align:center; background:var(--gold); color:#000 !important; padding:8px 14px; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; font-weight:700; text-decoration:none !important; font-family:'Hanken Grotesk',sans-serif; transition:background 0.2s; cursor:pointer; border:none; width:100%; }
-    .map-popup-btn:hover { background:#d4aa4a; color:#000 !important; }
-    .leaflet-control-zoom { display:none !important; }
-    .leaflet-control-attribution { display:none !important; }
-    @media (max-width:900px) { .map-layout { grid-template-columns:1fr; } .map-sidebar { max-height:220px; } .map-section-inner { padding:0 30px 0; } .map-attribution { padding:10px 30px 20px; } }
-    @media (max-width:560px) { .map-section-inner { padding:0 16px 0; } .map-attribution { padding:10px 16px 16px; } }
-
-    /* ─── HOME PAGE MODAL ─── */
-    .modal-overlay { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s; }
-    .modal-overlay.active { opacity:1; pointer-events:all; }
-    .modal { background:#1a211c; width:90%; max-width:700px; max-height:88vh; overflow-y:auto; border:1px solid rgba(184,146,42,0.2); transform:translateY(20px); transition:transform 0.3s; }
-    .modal-overlay.active .modal { transform:translateY(0); }
-    .modal-img { width:100%; height:280px; overflow:hidden; background:#121814; display:flex; align-items:center; justify-content:center; }
-    .modal-img img { width:100%; height:100%; object-fit:cover; }
-    .modal-header { padding:28px 36px; border-bottom:1px solid rgba(255,255,255,0.07); display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
-    .modal-community-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:#b8922a; font-weight:600; margin-bottom:6px; }
-    .modal-title { font-family:'Newsreader',serif; font-size:28px; font-weight:600; color:#fff; }
-    .modal-close { width:34px; height:34px; border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.5); cursor:pointer; background:none; font-size:16px; transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s; flex-shrink:0; }
-    .modal-close:hover { border-color:#b8922a; color:#b8922a; }
-    .modal-body { padding:32px 36px; }
-    .modal-specs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
-    .modal-spec { text-align:center; padding:14px; border:1px solid rgba(255,255,255,0.07); }
-    .modal-spec-val { font-family:'Newsreader',serif; font-size:26px; font-weight:600; color:#b8922a; }
-    .modal-spec-label { font-size:9px; letter-spacing:0.13em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-top:3px; }
-    .modal-note { font-size:13px; line-height:1.8; color:rgba(255,255,255,0.5); margin-bottom:24px; font-weight:300; }
-    .modal-footer { display:flex; align-items:center; justify-content:space-between; padding:20px; background:rgba(184,146,42,0.07); border:1px solid rgba(184,146,42,0.2); }
-    .modal-price-label { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:#b8922a; margin-bottom:4px; }
-    .modal-price-val { font-family:'Newsreader',serif; font-size:28px; font-weight:700; color:#fff; }
-    @media (max-width:560px) { .modal-specs { grid-template-columns:repeat(2,1fr); } }
-  
-    /* ─── ACCESSIBILITY FLOOR ─── */
-    html { color-scheme: dark; }
-    a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: rgba(184,146,42,0.15); }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    :is(h1,h2,h3,section,[id]) { scroll-margin-top: 110px; }
-    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 999; background: var(--gold); color: #111; padding: 12px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
-    .skip-link:focus { left: 12px; top: 12px; }
-    .modal-overlay, .lightbox, .mobile-menu { overscroll-behavior: contain; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-    h1, h2, h3, .hero-title, .section-title { text-wrap: balance; }
-    .home-spec-val, .modal-price-val, .price, .filter-count, .stat-num { font-variant-numeric: tabular-nums; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-    }
-  </style>
-  <!-- Leaflet CSS - integrity hash sourced from official leafletjs.com download page -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-        crossorigin="" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/Lora_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="homes-data.js" defer></script><script src="gallery-data.js" defer></script><script src="emailjs-4.4.1.min.js" defer></script><script src="site.js" defer></script><script src="listings.js" defer></script><script src="photos.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#home">Skip to main content</a>
+<a class="skip" href="#main-content">Skip to main content</a>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.7 3H4.6C3.4 3 2.8 4 3 5.2c1 8.2 7.6 14.8 15.8 15.8 1.2.2 2.2-.4 2.2-1.6v-3.1c0-.9-.6-1.4-1.4-1.6l-3.1-.8c-.6-.1-1.2 0-1.6.5l-1.5 1.5a15 15 0 0 1-5.3-5.3l1.5-1.5c.5-.4.6-1 .5-1.6l-.8-3.1C9.1 3.6 8.6 3 7.7 3Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8c0-.6.7-.9 1.2-.6l11 7.2c.5.3.5.9 0 1.2l-11 7.2c-.5.3-1.2 0-1.2-.6Z" stroke="none" fill="currentColor"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx=".7"/><rect x="14" y="3" width="7" height="7" rx=".7"/><rect x="3" y="14" width="7" height="7" rx=".7"/><rect x="14" y="14" width="7" height="7" rx=".7"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 19V9m20 10v-6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v3h20M4 11V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v5M7 11V9h4v2m2 0V9h4v2"/></symbol><symbol id="i-bath" viewBox="0 0 24 24"><path d="M2 12h20M4 12V5a2 2 0 0 1 4 0v1m-2 1 4 0M3 12l1 4a4 4 0 0 0 4 3h8a4 4 0 0 0 4-3l1-4M7 19l-1 2m11-2 1 2"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M10 3H3v7m11-7h7v7M3 14v7h7m11-7v7h-7M3 21l7-7m4-4 7-7"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M3 12l2-6q.3-1 1.5-1h11Q19 5 19 6l2 6v7h-3v-2H6v2H3zM3 11h18m-15 3h2m8 0h2M2 9h2m16 0h2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol></svg>
+<header class="mast">
+ <div class="wrap mast-inner">
+   <a class="logo" href="#home"><img width="403" height="240" src="everstone-logo-email.png" alt="EverStone Homes"></a>
+   <nav aria-label="Main" id="navigation"><a href="#home" aria-current="page">Home</a><a href="available-homes.html">Available Homes</a><a href="build-process.html">Our Process</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a class="mobile-contact" href="#contact">Contact Us</a></nav>
+   <div class="quick">
+    <a class="phone-link" href="tel:+15157711924" aria-label="Call EverStone at 515-771-1924"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span>(515) 771-1924</span></a>
+    <a class="btn" href="#contact">Contact Us</a>
+    <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+   </div>
+ </div>
+</header>
+<main id="main-content" tabindex="-1">
 
-<!-- ─── NAV ─── -->
-<nav id="navbar">
-  <a href="#home" class="nav-logo">
-    <img src="everstone-logo.jpg" alt="EverStone Homes" width="1254" height="1254" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="available-homes.html">Available Homes</a></li>
-    <li><a href="build-process.html">Our Process</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
-  </ul>
-  <button class="hamburger" type="button" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#home" onclick="toggleMenu(true)">Home</a>
-  <a href="available-homes.html" onclick="toggleMenu(true)">Available Homes</a>
-  <a href="build-process.html" onclick="toggleMenu(true)">Our Process</a>
-  <a href="gallery.html" onclick="toggleMenu(true)">Gallery</a>
-  <a href="about.html" onclick="toggleMenu(true)">About</a>
-  <a href="#contact" onclick="toggleMenu(true)" class="nav-cta">Contact Us</a>
-</div>
-
-<!-- ─── HERO ─── -->
-<section id="home">
-  <div class="hero-photo">
-    <img src="hero-poster.jpg" alt="Finished EverStone home at 1203 NE Meadow Crossing Drive in Ankeny, Iowa, with stone and board-and-batten exterior" width="1920" height="1080" fetchpriority="high" />
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
-      <source src="hero-loop.mp4" type="video/mp4" />
-    </video>
+<section class="hero" id="home" aria-label="Featured home" aria-roledescription="carousel">
+ <div class="hero-media"><img class="hero-img front" src="exterior-front-sunset.jpg" alt="Sunset on the front of 1203 NE Meadow Crossing Drive in Ankeny" fetchpriority=high></div>
+ <div class="wrap hero-body">
+  <div class="hero-text">
+   <div class="eyebrow">Now Building in Ankeny, Iowa</div>
+   <h1>A name built<br class="desk"> on <em>lasting</em><br class="desk"> foundations.</h1>
+   <p>EverStone Homes is a locally owned home builder committed to quality single-family construction in central Iowa.</p>
+   <div class="actions">
+     <a class="btn gold" href="#homepage-homes"><span><span class="small-hide">View </span>Available Homes</span></a>
+     <button class="play-link" type="button" data-tour><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span><b>Watch <span class="long-only">Video </span>Tour</b></button>
+   </div>
   </div>
-  <div class="hero-scrim"></div>
-  <div class="hero-content">
-    <div class="hero-left">
-      <div class="hero-tag">Now Building in Ankeny, Iowa</div>
-      <h1 class="hero-title">
-        A name<br>
-        Built on <em>lasting</em><br>
-        <strong>foundations.</strong>
-      </h1>
-      <p class="hero-desc">
-        EverStone Homes is a locally owned home builder committed to quality single-family construction in central Iowa. Built on the values of quality, punctuality, and honesty. We'd love to build your family's next home.
-      </p>
-      <div class="hero-actions">
-        <a href="#homepage-homes" class="btn-primary">View Available Homes</a>
-        <a href="#contact" class="btn-ghost">Get In Touch</a>
-      </div>
-    </div>
+  <div class="hero-foot">
+   <div class="controls">
+    <span class="visually-hidden" id="slide-label" aria-live="polite">Exterior at sunset, photo 1 of 4</span>
+    <div class="meter" aria-hidden="true"><b>01</b><span><i></i></span>04</div>
+    <button type="button" class="round left" aria-label="Previous featured photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><button type="button" class="round right" aria-label="Next featured photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+   </div>
   </div>
+ </div>
+</section>
+<section id="homepage-homes" class="pad listing-block">
+ <div class="wrap">
+   <div class="section-head">
+    <div><div class="eyebrow">Find Your Home</div><h2>Available <em>Homes</em></h2></div>
+    <a class="text-link" href="available-homes.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg>View All Homes</a>
+   </div>
+   <div id="listings"></div>
+   <noscript>Please enable JavaScript to browse the listings, or call 515-771-1924.</noscript>
+ </div>
+</section>
+<section id="why-everstone" class="pad soft">
+ <div class="wrap split why">
+  <div>
+    <div class="eyebrow">Why Build With Us</div><h2>What sets <em>EverStone</em> apart.</h2>
+    <p>Quality, punctuality, and honesty guide our work. We’re not a volume builder. Every home we build gets our full attention. Our name is on it.</p>
+    <div class="questions"><details><summary>Locally Owned &amp; Operated</summary><div class="answer"><p>EverStone Homes is owned and run by someone who grew up in central Iowa and plans to stay here. You're not dealing with a regional sales rep. You're dealing directly with the builder.</p></div></details><details><summary>Generational Construction Knowledge</summary><div class="answer"><p>Our roots go back to DS Solid Construction, a name Ankeny has trusted for years. That experience doesn't disappear; it shows up in every decision made on your build.</p></div></details><details><summary>Direct Communication</summary><div class="answer"><p>No call centers, no runaround. When you have a question about your home, you reach the person actually building it. We keep you informed at every stage of the process.</p></div></details><details><summary>Quality Over Volume</summary><div class="answer"><p>We're not trying to build 50 homes a year. We take on a limited number of projects so that every home gets the attention it deserves, from foundation to final walkthrough.</p></div></details><details><summary>Transparent Pricing</summary><div class="answer"><p>We walk you through what's included, what's not, and what things cost, before you sign anything. No surprises mid-build, no nickel-and-diming on items that should be standard.</p></div></details><details><summary>On-Time, Every Time</summary><div class="answer"><p>Punctuality is one of our three core values, not a talking point. We set realistic timelines and hold our subcontractors to them, because your schedule matters as much as ours.</p></div></details></div>
+    <a class="btn" href="build-process.html">See How We Build</a>
+  </div>
+  <figure><img class="" src="living-room.jpg" alt="A stone fireplace and light-filled great room in an EverStone home" loading=lazy><figcaption>"We build homes the way we'd want our own built, with the same materials, the same care, and the same standards we'd hold anyone to."</figcaption></figure>
+ </div>
+</section>
+<section id="gallery" class="pad">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="eyebrow">Our Work</div><h2>Gallery &amp; <em>Progress</em></h2></div>
+   <a class="text-link" href="gallery.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg>View Full Gallery</a>
+  </div>
+  <div class="rail" id="gallery-grid" aria-label="Featured gallery photos"></div>
+  <div class="rail-foot"><span id="gallery-count"></span><div class="controls"><button type="button" class="round left" aria-label="Previous gallery photos"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><button type="button" class="round right" aria-label="Next gallery photos"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></div></div>
+ </div>
 </section>
 
-<!-- ─── AVAILABLE HOMES ─── -->
-<section id="homepage-homes">
-  <div class="section-inner">
-    <div class="section-header reveal" style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px;">
-      <div>
-        <div class="section-tag">Now Available</div>
-        <h2 class="section-title">Available <em>Homes</em></h2>
-        <div class="gold-divider"></div>
-        <p class="section-desc">Every available EverStone home, updated automatically as new homes are listed.</p>
-      </div>
-      <a href="available-homes.html" class="btn-card" style="margin-bottom:4px;">View All Homes →</a>
-    </div>
-    <div class="hp-homes-grid" id="hpHomesGrid">
-      <!-- Populated by JS -->
-    </div>
-  </div>
+<section class="map-section pad" id="hpMapSection" aria-labelledby="map-title">
+ <div class="wrap map-area">
+   <div class="map-copy">
+    <div class="eyebrow">Find Your Home</div>
+    <h2 id="map-title">Homes on the <em>Map</em></h2>
+    <p class="map-desc">Explore every available EverStone home on the map. Select a marker to see photos, specs and full details.</p>
+    <div class="places" aria-label="All listings"></div>
+   </div>
+   <div class="map-frame">
+    <div id="map" aria-label="Interactive map of EverStone homes"></div>
+    <div class="map-static" hidden><img class="" src="community-lot-aerial.jpg" alt="The Crossings at Deer Creek, Ankeny" loading=lazy><span>Map unavailable. Use the address link for directions.</span></div>
+   </div>
+ </div>
 </section>
 
-<!-- ─── VIDEO TOUR ─── -->
-<section id="video-tour">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-tag">Move-In Ready · Video Tour</div>
-      <h2 class="section-title light">Tour <em>1203 NE Meadow Crossing</em></h2>
-      <div class="gold-divider"></div>
-      <p class="section-desc light">Walk through our newest finished home in The Crossings at Deer Creek, from the open kitchen and stone fireplace to the finished basement with wet bar.</p>
-    </div>
-    <div class="tour-video-wrap reveal">
-      <video controls playsinline preload="none" poster="tour-poster.jpg">
-        <source src="1203-meadow-crossing-tour.mp4" type="video/mp4" />
-        Your browser doesn't support embedded video.
-      </video>
-    </div>
-    <div class="tour-meta">
-      <span><strong>5</strong> Beds</span>
-      <span><strong>3</strong> Baths</span>
-      <span><strong>3</strong> Car Garage</span>
-      <span>Ankeny, Iowa</span>
-    </div>
+<section id="contact" class="dark pad" aria-labelledby="contact-title">
+ <div class="wrap inquiry">
+  <div>
+   <div class="eyebrow">Get In Touch</div>
+   <h2 id="contact-title">Let’s build your <em>dream home.</em></h2>
+   <p>Interested in The Crossings at Deer Creek, the Pine Lake Estates interest list, or building somewhere else in central Iowa? We’d love to build your family’s next home.</p>
+   <div class="contact-details">
+    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><div><span>Email Us</span><a href="mailto:EverStoneIowa@gmail.com">EverStoneIowa@gmail.com</a><small>We typically respond within 1 business day</small></div></div>
+    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><div><span>Call or Text</span><a href="tel:+15157711924">515-771-1924</a><small>Mon–Fri 8am–6pm · Sat 9am–4pm</small></div></div>
+    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg><div><span>Website</span><a href="https://everstoneiowa.com/">EverStoneIowa.com</a><small>Follow our build progress online</small></div></div>
+    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg><div><span>Building In</span><strong>Central Iowa</strong><small>The Crossings at Deer Creek · Pine Lake Estates</small></div></div>
+   </div>
   </div>
+  <form id="inquiry" method="post" novalidate>
+    <h3>Send a message</h3>
+    <p class="form-note">Fields marked * are required.</p>
+    <div class="form-grid">
+      <div><label for="fname">First Name *</label><input type="text" id="fname" name="fname" required autocomplete="given-name" aria-describedby="fname-error"><small id="fname-error"></small></div>
+      <div><label for="lname">Last Name</label><input type="text" id="lname" name="lname" autocomplete="family-name"></div>
+      <div><label for="email">Email Address *</label><input type="email" id="email" name="email" required inputmode="email" autocomplete="email" aria-describedby="email-error"><small id="email-error"></small></div>
+      <div><label for="phone">Phone Number</label><input type="tel" name="phone" id="phone" autocomplete="tel"></div>
+    </div>
+    <label for="message">Tell Us About Your Dream Home</label>
+    <textarea name="message" id="message" rows="5" placeholder="Your budget, timeline, must-haves or questions…"></textarea>
+    <div class="visually-hidden" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit" disabled>Send Message</button>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <p class="privacy">By submitting, you agree to be contacted by EverStone Homes. We respect your privacy and will never share your information.</p>
+  </form>
+ </div>
 </section>
-
-
-<!-- HOME PAGE MODAL -->
-<div class="modal-overlay" id="hpHomeModal" onclick="hpCloseModalOnOverlay(event)">
-  <div class="modal" id="hpModalInner" role="dialog" aria-modal="true" aria-labelledby="hpModalTitle">
-    <div class="modal-img" id="hpModalImg"></div>
-    <div class="modal-header">
-      <div>
-        <div class="modal-community-label" id="hpModalCommunity"></div>
-        <div class="modal-title" id="hpModalTitle"></div>
-      </div>
-      <button class="modal-close" type="button" onclick="hpCloseModal()" aria-label="Close home details">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="modal-specs" id="hpModalSpecs"></div>
-      <p class="modal-note" id="hpModalNote"></p>
-      <div class="modal-footer">
-        <div>
-          <div class="modal-price-label">Pricing</div>
-          <div class="modal-price-val" id="hpModalPrice"></div>
-        </div>
-        <a href="#contact" class="btn-primary" onclick="hpCloseModal()">Contact Us →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─── HOME MAP ─── -->
-<section class="map-section" id="hpMapSection">
-  <div class="map-section-inner">
-    <div class="map-header">
-      <div class="map-tag">Find Your Home</div>
-      <h2 class="map-title">Homes on the <em>Map</em></h2>
-      <div class="map-divider"></div>
-      <p class="map-desc">Explore every available EverStone home directly on the map. Tap any marker to see the home’s photos, specs and full details.</p>
-    </div>
-  </div>
-  <div class="map-container">
-    <div id="hpMap"></div>
-  </div>
-  <div id="hpMapSidebar" style="display:none;"></div>
-  <div class="map-attribution">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors</div>
-</section>
-
-<!-- ─── WHY EVERSTONE ─── -->
-<section id="why-everstone">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-tag">Why Build With Us</div>
-      <h2 class="section-title">What sets <em>EverStone</em> apart.</h2>
-      <div class="gold-divider"></div>
-      <p class="section-desc">We're not a volume builder. Every home we build gets our full attention. Our name is on it.</p>
-    </div>
-    <div class="why-grid">
-
-      <div class="why-card reveal">
-        <div class="why-card-number">01</div>
-        <div class="why-card-icon">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 3L29 11V21L16 29L3 21V11L16 3Z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M16 3V29M3 11L29 11M3 21L29 21" stroke="currentColor" stroke-width="1" opacity="0.4"/></svg>
-        </div>
-        <div class="why-card-title">Locally Owned &amp; Operated</div>
-        <div class="why-card-desc">EverStone Homes is owned and run by someone who grew up in central Iowa and plans to stay here. You're not dealing with a regional sales rep. You're dealing directly with the builder.</div>
-      </div>
-
-      <div class="why-card reveal reveal-delay-1">
-        <div class="why-card-number">02</div>
-        <div class="why-card-icon">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 12h24M12 12v16" stroke="currentColor" stroke-width="1.5"/><path d="M9 8h2M15 8h2M21 8h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </div>
-        <div class="why-card-title">Generational Construction Knowledge</div>
-        <div class="why-card-desc">Our roots go back to DS Solid Construction, a name Ankeny has trusted for years. That experience doesn't disappear; it shows up in every decision made on your build.</div>
-      </div>
-
-      <div class="why-card reveal reveal-delay-2">
-        <div class="why-card-number">03</div>
-        <div class="why-card-icon">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="why-card-title">Direct Communication</div>
-        <div class="why-card-desc">No call centers, no runaround. When you have a question about your home, you reach the person actually building it. We keep you informed at every stage of the process.</div>
-      </div>
-
-      <div class="why-card reveal">
-        <div class="why-card-number">04</div>
-        <div class="why-card-icon">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4L4 12v16h8v-8h8v8h8V12L16 4Z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-        </div>
-        <div class="why-card-title">Quality Over Volume</div>
-        <div class="why-card-desc">We're not trying to build 50 homes a year. We take on a limited number of projects so that every home gets the attention it deserves, from foundation to final walkthrough.</div>
-      </div>
-
-      <div class="why-card reveal reveal-delay-1">
-        <div class="why-card-number">05</div>
-        <div class="why-card-icon">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 26V14L16 6l10 8v12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/><path d="M4 14l12-10 12 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="12" y="18" width="8" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-        </div>
-        <div class="why-card-title">Transparent Pricing</div>
-        <div class="why-card-desc">We walk you through what's included, what's not, and what things cost, before you sign anything. No surprises mid-build, no nickel-and-diming on items that should be standard.</div>
-      </div>
-
-      <div class="why-card reveal reveal-delay-2">
-        <div class="why-card-number">06</div>
-        <div class="why-card-icon">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 28C22.627 28 28 22.627 28 16S22.627 4 16 4 4 9.373 4 16s5.373 12 12 12Z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M16 10v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </div>
-        <div class="why-card-title">On-Time, Every Time</div>
-        <div class="why-card-desc">Punctuality is one of our three core values, not a talking point. We set realistic timelines and hold our subcontractors to them, because your schedule matters as much as ours.</div>
-      </div>
-
-    </div>
-
-    <div class="why-bottom reveal">
-      <div class="why-bottom-text">
-        "We build homes the way we'd want our own built, with the same materials, the same care, and the same standards we'd hold anyone to."
-      </div>
-      <a href="build-process.html" class="btn-primary">See How We Build →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── GALLERY ─── -->
-<section id="gallery">
-  <div class="section-inner">
-    <div class="gallery-header reveal" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:40px;">
-      <div>
-        <div class="section-tag">Our Work</div>
-        <h2 class="section-title">Gallery &amp; <em>Progress</em></h2>
-        <div class="gold-divider"></div>
-      </div>
-      <a href="gallery.html" class="btn-card" style="margin-bottom:4px;">View Full Gallery →</a>
-    </div>
-    <div class="hp-gallery-grid" id="hpGalleryGrid">
-      <!-- Populated by JS from gallery-data.js -->
-    </div>
-    <p class="gallery-refresh-note" id="galleryRefreshNote"></p>
-  </div>
-</section>
-
-<!-- ─── CONTACT ─── -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-tag">Get In Touch</div>
-      <h2 class="section-title light">Let's Build Your <em>Dream Home</em></h2>
-      <div class="gold-divider"></div>
-      <p class="section-desc light">Whether you're interested in The Crossings at Deer Creek, want to be on the Pine Lake Estates interest list, or are looking to build somewhere else in central Iowa. We'd love to hear from you.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="reveal">
-        <div class="contact-detail">
-          <div class="contact-icon">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.5"/></svg>
-          </div>
-          <div>
-            <div class="contact-detail-label">Email Us</div>
-            <div class="contact-detail-value">EverStoneIowa@gmail.com</div>
-            <div class="contact-detail-sub">Typically respond within 1 business day</div>
-          </div>
-        </div>
-        <div class="contact-detail">
-          <div class="contact-icon">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 3h3l1.5 4-2 1.5a9 9 0 004 4L12 10.5l4 1.5v3a1 1 0 01-1 1A15 15 0 013 4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/></svg>
-          </div>
-          <div>
-            <div class="contact-detail-label">Call or Text</div>
-            <div class="contact-detail-value"><span style="color:inherit;text-decoration:none;">515-771-1924</span></div>
-            <div class="contact-detail-sub">Mon–Fri 8am–6pm · Sat 9am–4pm</div>
-          </div>
-        </div>
-        <div class="contact-detail">
-          <div class="contact-icon">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 3a9.5 9.5 0 000 14M10 3a9.5 9.5 0 010 14" stroke="currentColor" stroke-width="1.5"/></svg>
-          </div>
-          <div>
-            <div class="contact-detail-label">Website</div>
-            <div class="contact-detail-value">EverStoneIowa.com</div>
-            <div class="contact-detail-sub">Follow our build progress online</div>
-          </div>
-        </div>
-        <div class="contact-detail" style="border-bottom:none;">
-          <div class="contact-icon">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C7 2 4 4.686 4 8c0 5.25 6 10 6 10s6-4.75 6-10c0-3.314-3-6-6-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
-          </div>
-          <div>
-            <div class="contact-detail-label">Building In</div>
-            <div class="contact-detail-value">Central Iowa</div>
-            <div class="contact-detail-sub">The Crossings at Deer Creek · Pine Lake Estates</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal reveal-delay-1">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fname">First Name</label>
-            <input type="text" id="fname" name="fname" autocomplete="given-name" placeholder="John" aria-describedby="fname-error" />
-            <p class="field-error" id="fname-error"></p>
-          </div>
-          <div class="form-group">
-            <label for="lname">Last Name</label>
-            <input type="text" id="lname" name="lname" autocomplete="family-name" placeholder="Smith" />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="john@email.com" aria-describedby="email-error" />
-            <p class="field-error" id="email-error"></p>
-          </div>
-          <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" spellcheck="false" placeholder="(515) 000-0000" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="message">Tell Us About Your Dream Home</label>
-          <textarea id="message" name="message" placeholder="Budget range, timeline, must-haves, questions, we want to hear it all…"></textarea>
-        </div>
-        <!-- Honeypot: invisible to humans, bots fill it and get silently dropped -->
-        <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
-          <label for="website">Leave this field empty</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-        <div id="formSuccess" role="status" aria-live="polite" style="display:none; background:rgba(255,255,255,0.04); border:1px solid rgba(184,146,42,0.3); padding:18px 20px; margin-bottom:16px;"></div>
-        <button class="form-submit" type="button" onclick="submitForm()">Send Message →</button>
-        <p style="font-size:11px; color:rgba(255,255,255,0.3); margin-top:14px; line-height:1.6;">
-          By submitting, you agree to be contacted by EverStone Homes. We respect your privacy and will never share your information.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FOOTER ─── -->
+</main>
 <footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <a href="#home" style="text-decoration:none;">
-        <img src="everstone-logo.jpg" alt="EverStone Homes" width="1254" height="1254" style="height:56px; width:auto; display:block;" />
-      </a>
-      <ul class="footer-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="available-homes.html">Available Homes</a></li>
-        <li><a href="build-process.html">Our Process</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 <span>EverStone Homes</span>. Ankeny, Iowa. All rights reserved.</div>
-      <div class="footer-social">
+ <div class="wrap">
+  <div class="footer-top"><a class="logo" href="#home"><img width="403" height="240" src="everstone-logo-email.png" alt="EverStone Homes"></a><nav aria-label="Footer"><a href="#home" aria-current="page">Home</a><a href="available-homes.html">Available Homes</a><a href="build-process.html">Our Process</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a class="contact-link" href="#contact">Contact</a></nav><div class="footer-social">
         <a href="https://www.facebook.com/profile.php?id=61590327745033" target="_blank" rel="noopener noreferrer" aria-label="EverStone Homes on Facebook">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          <svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
           </svg>
         </a>
         <a href="https://www.instagram.com/everstoneiowa/" target="_blank" rel="noopener noreferrer" aria-label="EverStone Homes on Instagram">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          <svg aria-hidden="true" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
           </svg>
         </a>
-      </div>
-    </div>
-  </div>
+      </div></div>
+  <div class="fine-print"><span>© 2026 EverStone Homes. Ankeny, Iowa. All rights reserved.</span><div><a href="mailto:EverStoneIowa@gmail.com">EverStoneIowa@gmail.com</a><a href="tel:+15157711924">515-771-1924</a></div></div>
+ </div>
 </footer>
 
-<script>
-const _formLoadedAt = Date.now();
-function submitForm() {
-  // Spam guards: honeypot filled, or submitted in under 3 seconds = bot
-  const hp = document.getElementById('website');
-  if ((hp && hp.value.trim() !== '') || (Date.now() - _formLoadedAt < 3000)) {
-    const btn0 = document.querySelector('.form-submit');
-    btn0.textContent = '✓ Message Sent!';   // pretend success so bots move on
-    setTimeout(() => { btn0.textContent = 'Send Message →'; }, 4000);
-    return;
-  }
-  const fname = document.getElementById('fname').value.trim();
-  const lname = document.getElementById('lname').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const message = document.getElementById('message').value.trim();
+<dialog class="viewer" id="photos" aria-label="Photo viewer">
+  <button type="button" class="round close" aria-label="Close photo viewer" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  <div class="viewer-content">
+    <img class="zoom" alt="">
+    <div class="viewer-bar">
+      <div class="caption" aria-live="polite"><strong></strong><div></div></div>
+      <div class="controls"><button type="button" class="round left" aria-label="Previous photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><span class="position"></span><button type="button" class="round right" aria-label="Next photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></div>
+    </div>
+  </div>
+</dialog>
 
-  // Inline validation: mark fields, focus the first invalid one
-  const setError = (id, msg) => {
-    const input = document.getElementById(id);
-    const err = document.getElementById(id + '-error');
-    if (msg) { input.setAttribute('aria-invalid', 'true'); err.textContent = msg; err.classList.add('show'); }
-    else { input.removeAttribute('aria-invalid'); err.textContent = ''; err.classList.remove('show'); }
-  };
-
-  setError('fname', null);
-  setError('email', null);
-
-  let firstInvalid = null;
-  if (!fname) {
-    setError('fname', 'Enter your first name so we know who to reply to.');
-    firstInvalid = firstInvalid || 'fname';
-  }
-  if (!email) {
-    setError('email', 'Enter your email address so we can get back to you.');
-    firstInvalid = firstInvalid || 'email';
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    setError('email', 'That email does not look right. Check for a typo, e.g. john@email.com');
-    firstInvalid = firstInvalid || 'email';
-  }
-  if (firstInvalid) {
-    document.getElementById(firstInvalid).focus();
-    return;
-  }
-
-  const btn = document.querySelector('.form-submit');
-  btn.textContent = 'Sending…';
-  btn.disabled = true;
-  btn.style.background = 'rgba(255,255,255,0.15)';
-
-  const templateParams = {
-    from_name: fname + ' ' + lname,
-    from_email: email,
-    phone: phone || 'Not provided',
-    community: 'Not specified',
-    message: message || 'No message provided',
-    to_email: 'everstoneiowa@gmail.com'
-  };
-
-  emailjs.send('service_rh0spwm', 'template_ekl9swe', templateParams)
-    .then(() => {
-      // Turn button green
-      btn.textContent = '✓ Message Sent!';
-      btn.style.background = '#2a6a2a';
-      btn.style.letterSpacing = '0.18em';
-
-      // Show inline success message
-      const successMsg = document.getElementById('formSuccess');
-      if (successMsg) {
-        successMsg.style.display = 'block';
-        successMsg.innerHTML = `
-          <div style="display:flex; align-items:flex-start; gap:14px;">
-            <div style="color:#2a6a2a; font-size:22px; margin-top:2px;">✓</div>
-            <div>
-              <div style="font-size:13px; font-weight:600; color:var(--gold-light); margin-bottom:4px;">Message received. Thank you, ${fname}!</div>
-              <div style="font-size:12px; color:rgba(255,255,255,0.5); line-height:1.7;">We'll be in touch soon. For immediate assistance, call or text us at <strong style="color:rgba(255,255,255,0.8);"><span style="color:inherit;text-decoration:none;">515-771-1924</span></strong>.</div>
-            </div>
-          </div>`;
-      }
-
-      // Clear form
-      ['fname','lname','email','phone','message'].forEach(id => document.getElementById(id).value = '');
-
-      // Reset button after 6 seconds
-      setTimeout(() => {
-        btn.textContent = 'Send Message →';
-        btn.style.background = '';
-        btn.style.letterSpacing = '';
-        btn.disabled = false;
-        if (successMsg) successMsg.style.display = 'none';
-      }, 6000);
-    })
-    .catch((error) => {
-      console.error('EmailJS error:', error);
-      btn.textContent = 'Send Message →';
-      btn.style.background = '';
-      btn.disabled = false;
-      const successMsg = document.getElementById('formSuccess');
-      if (successMsg) {
-        successMsg.style.display = 'block';
-        successMsg.style.borderColor = 'rgba(180,40,40,0.4)';
-        successMsg.innerHTML = `<div style="font-size:13px; color:rgba(255,100,100,0.8);">Something went wrong. Please email us directly at <strong>EverStoneIowa@gmail.com</strong> or call <strong>515-771-1924</strong>.</div>`;
-        setTimeout(() => { successMsg.style.display = 'none'; successMsg.style.borderColor = ''; }, 8000);
-      }
-    });
-}
-
-function toggleMenu(forceClose) {
-  const _btn = document.querySelector('.hamburger');
-  const _syncAria = () => {
-    if (!_btn) return;
-    const mm = document.getElementById('mobileMenu');
-    const open = mm.classList.contains('active') || getComputedStyle(mm).display !== 'none';
-    _btn.setAttribute('aria-expanded', String(open));
-    _btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  setTimeout(_syncAria, 0);
-  const m = document.getElementById('mobileMenu');
-  const isOpen = m.style.display === 'flex';
-  if (forceClose || isOpen) {
-    m.style.display = 'none';
-    document.body.style.overflow = '';
-  } else {
-    m.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// Sticky nav - transparent over hero, solid after scrolling
-const navEl = document.getElementById('navbar');
-function updateNav() { navEl.classList.toggle('scrolled', window.scrollY > 60); }
-window.addEventListener('scroll', updateNav, { passive: true });
-updateNav();
-
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  toggleMenu(true);
-  if (typeof hpCloseModal === 'function') hpCloseModal();
-});
-</script>
-
-<!-- Load shared homes data and render homepage homes grid -->
-<script src="gallery-data.js"></script>
-  <script src="homes-data.js"></script>
-<script>
-(function() {
-  const STATUS_CONFIG = {
-    'available':          { label: 'Move-In Ready',      badgeClass: 'hp-badge-available' },
-    'under-construction': { label: 'Under Construction', badgeClass: 'hp-badge-construction' },
-    'coming-soon':        { label: 'Coming Soon',        badgeClass: 'hp-badge-coming' }
-  };
-
-  const grid = document.getElementById('hpHomesGrid');
-  if (!grid) return;
-
-  // Only show available + under-construction on homepage (skip pure coming-soon)
-  const homes = EVERSTONE_HOMES.filter(h => h.status !== 'coming-soon');
-
-  if (homes.length === 0) {
-    grid.innerHTML = `
-      <div class="hp-no-homes">
-        <div class="hp-no-homes-title">Homes Coming Soon</div>
-        <p>We're actively building and will list available homes here as they become ready. Contact us to stay informed.</p>
-        <a href="#contact" class="btn-card">Get Notified →</a>
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = homes.map(h => {
-    const sc = STATUS_CONFIG[h.status] || STATUS_CONFIG['coming-soon'];
-    const imgHTML = h.image
-      ? `<img src="${h.image}" alt="${h.name}" width="800" height="600" loading="lazy" onerror="this.style.display='none'" />`
-      : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#1c1a14,#2a2318);">
-           <svg aria-hidden="true" width="140" height="110" viewBox="0 0 140 110" fill="none" style="opacity:0.2">
-             <path d="M70 8L132 48V100H8V48L70 8Z" stroke="#b8922a" stroke-width="1.5" fill="none"/>
-             <rect x="55" y="16" width="30" height="24" fill="#b8922a" opacity="0.3"/>
-           </svg>
-         </div>`;
-    return `
-      <a class="hp-home-card" href="${h.communityPage || 'available-homes.html'}" aria-label="${h.name}, ${h.community}. View home.">
-        <div class="hp-home-card-img">
-          ${imgHTML}
-          <span class="hp-status-badge ${sc.badgeClass}">${sc.label}</span>
-        </div>
-        <div class="hp-home-card-body">
-          <div class="hp-home-community">${h.community}</div>
-          <div class="hp-home-address">${h.name}</div>
-          <div class="hp-home-price">${h.price || 'Contact for Pricing'}</div>
-          <div class="hp-home-specs">
-            <div class="hp-spec"><div class="hp-spec-val">${h.beds}</div><div class="hp-spec-label">Beds</div></div>
-            <div class="hp-spec"><div class="hp-spec-val">${h.baths}</div><div class="hp-spec-label">Baths</div></div>
-            <div class="hp-spec"><div class="hp-spec-val">${h.sqft}</div><div class="hp-spec-label">Sq Ft</div></div>
-            <div class="hp-spec"><div class="hp-spec-val">${h.garage}</div><div class="hp-spec-label">Garage</div></div>
-          </div>
-          <div class="hp-home-footer">
-            <div class="hp-home-city">${h.city}</div>
-            <span class="btn-card" aria-hidden="true">View Home →</span>
-          </div>
-        </div>
-      </a>`;
-  }).join('');
-})();
-</script>
-
-<!-- Home Page Map JS -->
-<!-- Leaflet JS - integrity hash sourced from official leafletjs.com download page -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossorigin=""></script>
-<script>
-let hpMapInstance = null;
-let hpMapMarkers  = {};
-
-function hpShortPrice(p) {
-  if (!p) return 'Contact';
-  const n = parseInt(String(p).replace(/[^0-9]/g, ''), 10);
-  if (!n) return p;
-  if (n >= 1000000) return '$' + (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-  return '$' + (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-}
-
-function initHpMap() {
-  const mapped = EVERSTONE_HOMES.filter(h => h.lat != null && h.lng != null);
-  const sec = document.getElementById('hpMapSection');
-  if (!mapped.length) { if (sec) sec.style.display = 'none'; return; }
-  if (sec) sec.style.display = '';
-
-  const avgLat = mapped.reduce((s, h) => s + h.lat, 0) / mapped.length;
-  const avgLng = mapped.reduce((s, h) => s + h.lng, 0) / mapped.length;
-  const zoom   = mapped.length === 1 ? 14 : 12;
-
-  hpMapInstance = L.map('hpMap', { center: [avgLat, avgLng], zoom, zoomControl: false, attributionControl: false });
-
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19
-  }).addTo(hpMapInstance);
-
-  if (mapped.length > 1) {
-    hpMapInstance.fitBounds(L.latLngBounds(mapped.map(h => [h.lat, h.lng])), { padding: [48, 48] });
-  }
-
-  const sidebar = document.getElementById('hpMapSidebar');
-  sidebar.innerHTML = '';
-
-  const badgeColors = {
-    'badge-available':    { bg: '#b8922a',           color: '#000' },
-    'badge-construction': { bg: 'rgba(30,90,30,0.9)', color: '#fff' },
-    'badge-coming':       { bg: '#333',               color: 'rgba(255,255,255,0.8)' }
-  };
-
-  const STATUS_CONFIG_HP = {
-    'available':          { label: 'Move-In Ready',      badgeClass: 'badge-available' },
-    'under-construction': { label: 'Under Construction', badgeClass: 'badge-construction' },
-    'coming-soon':        { label: 'Coming Soon',        badgeClass: 'badge-coming' }
-  };
-
-  mapped.forEach(h => {
-    const sc = STATUS_CONFIG_HP[h.status] || STATUS_CONFIG_HP['coming-soon'];
-    const bc = badgeColors[sc.badgeClass] || badgeColors['badge-coming'];
-
-    const markerIcon = L.divIcon({
-      className: '',
-      html: `<div style="transform:translate(-50%,-50%);display:inline-block;"><div style="background:#131a16;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;white-space:nowrap;letter-spacing:0.01em;box-shadow:0 3px 14px rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.14);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;" onmouseenter="this.style.transform='scale(1.07)';this.style.boxShadow='0 5px 20px rgba(0,0,0,0.65)';" onmouseleave="this.style.transform='scale(1)';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.55)';">${hpShortPrice(h.price)}</div></div>`,
-      iconSize: [0, 0],
-      iconAnchor: [0, 0],
-      popupAnchor: [0, -20]
-    });
-
-    const marker = L.marker([h.lat, h.lng], { icon: markerIcon }).addTo(hpMapInstance);
-
-    const imgHTML = h.image ? `<div class="map-popup-img"><img src="${h.image}" alt="${h.name}" onerror="this.style.display='none'" /></div>` : '';
-
-    marker.bindPopup(`
-      <div class="map-popup">
-        ${imgHTML}
-        <div class="map-popup-body">
-          <div class="map-popup-community">${h.community}</div>
-          <div class="map-popup-name">${h.name}</div>
-          <div class="map-popup-price">${h.price || 'Contact for Pricing'}</div>
-          <div class="map-popup-specs">
-            <div class="map-popup-spec"><strong>${h.beds}</strong>Beds</div>
-            <div class="map-popup-spec"><strong>${h.baths}</strong>Baths</div>
-            <div class="map-popup-spec"><strong>${h.sqft}</strong>Sq Ft</div>
-            <div class="map-popup-spec"><strong>${h.garage}</strong>Garage</div>
-          </div>
-          ${h.zillowUrl
-            ? `<a class="map-popup-btn" href="${h.zillowUrl}" target="_blank" rel="noopener" style="text-decoration:none;">View on Zillow →</a>`
-            : `<button class="map-popup-btn" onclick="hpOpenModal('${h.id}')">View Details →</button>`}
-        </div>
-      </div>`, { maxWidth: 280, minWidth: 260 });
-
-    hpMapMarkers[h.id] = marker;
-    marker.on('popupopen', () => hpSetActiveSidebar(h.id, true));
-    marker.on('popupclose', () => { document.querySelectorAll('#hpMapSidebar .map-listing').forEach(el => el.classList.remove('active')); });
-
-    const card = document.createElement('div');
-    card.className = 'map-listing';
-    card.id = 'hp-sidebar-' + h.id;
-    card.innerHTML = `
-      <div class="map-listing-badge" style="background:${bc.bg};color:${bc.color}">${sc.label}</div>
-      <div class="map-listing-community">${h.community}</div>
-      <div class="map-listing-name">${h.name}</div>
-      <div class="map-listing-price">${h.price || 'Contact for Pricing'}</div>
-      <div class="map-listing-specs">
-        <span class="map-listing-spec"><strong>${h.beds}</strong>&nbsp;bd</span>
-        <span class="map-listing-spec"><strong>${h.baths}</strong>&nbsp;ba</span>
-        <span class="map-listing-spec"><strong>${h.sqft}</strong>&nbsp;sqft</span>
-      </div>`;
-    card.addEventListener('click', () => hpFocusListing(h.id));
-    sidebar.appendChild(card);
-  });
-
-  if (mapped.length >= 1) hpSetActiveSidebar(mapped[0].id, false);
-}
-
-function hpFocusListing(id) {
-  const h = EVERSTONE_HOMES.find(x => x.id === id);
-  if (!h || !hpMapInstance) return;
-  hpMapInstance.setView([h.lat, h.lng], 15, { animate: true });
-  setTimeout(() => { if (hpMapMarkers[id]) hpMapMarkers[id].openPopup(); }, 350);
-  hpSetActiveSidebar(id, true);
-}
-
-function hpSetActiveSidebar(id, scroll) {
-  document.querySelectorAll('#hpMapSidebar .map-listing').forEach(el => el.classList.remove('active'));
-  const card = document.getElementById('hp-sidebar-' + id);
-  if (!card) return;
-  card.classList.add('active');
-  if (scroll) {
-    const sb = document.getElementById('hpMapSidebar');
-    sb.scrollTo({ top: card.offsetTop - sb.offsetTop, behavior: 'smooth' });
-  }
-}
-
-
-function hpOpenModal(id) {
-  const h = EVERSTONE_HOMES.find(x => x.id === id);
-  if (!h) return;
-  document.getElementById('hpModalCommunity').textContent = h.community + ' · ' + h.city;
-  document.getElementById('hpModalTitle').textContent = h.name;
-  document.getElementById('hpModalSpecs').innerHTML = `
-    <div class="modal-spec"><div class="modal-spec-val">${h.beds}</div><div class="modal-spec-label">Bedrooms</div></div>
-    <div class="modal-spec"><div class="modal-spec-val">${h.baths}</div><div class="modal-spec-label">Bathrooms</div></div>
-    <div class="modal-spec"><div class="modal-spec-val">${h.sqft}</div><div class="modal-spec-label">Sq Ft</div></div>
-    <div class="modal-spec"><div class="modal-spec-val">${h.garage}</div><div class="modal-spec-label">Garage</div></div>`;
-  document.getElementById('hpModalNote').textContent = h.note || '';
-  document.getElementById('hpModalPrice').textContent = h.price || 'Contact for Pricing';
-  document.getElementById('hpModalImg').innerHTML = h.image
-    ? `<img src="${h.image}" alt="${h.name}" onerror="this.style.display='none'" />`
-    : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#1c1a14,#2a2318);">
-         <svg aria-hidden="true" width="160" height="120" viewBox="0 0 160 120" fill="none" style="opacity:0.2"><path d="M80 10L150 55V110H10V55L80 10Z" stroke="#b8922a" stroke-width="1.5" fill="none"/><rect x="64" y="20" width="32" height="26" fill="#b8922a" opacity="0.3"/></svg>
-       </div>`;
-  const overlay = document.getElementById('hpHomeModal');
-  overlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
-  trapFocus(document.getElementById('hpModalInner'));
-}
-function hpCloseModal() {
-  const overlay = document.getElementById('hpHomeModal');
-  if (!overlay.classList.contains('active')) return;
-  overlay.classList.remove('active');
-  document.body.style.overflow = '';
-  releaseFocus();
-}
-function hpCloseModalOnOverlay(e) {
-  if (e.target === document.getElementById('hpHomeModal')) hpCloseModal();
-}
-
-document.addEventListener('DOMContentLoaded', () => { if (typeof L !== 'undefined') initHpMap(); });
-window.addEventListener('load', () => { if (hpMapInstance) hpMapInstance.invalidateSize(); });
-</script>
-
-<!-- Home Page Gallery JS -->
-<script>
-(function() {
-  const GRID_SIZE = 9; // photos shown on home page at a time
-  const ROTATION_DAYS = 30;
-  const STORAGE_KEY = 'everstone_gallery_seed';
-
-  function getSeed() {
-    // Returns a seed that changes every 30 days
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const now = Date.now();
-    if (stored) {
-      const { seed, timestamp } = JSON.parse(stored);
-      const daysDiff = (now - timestamp) / (1000 * 60 * 60 * 24);
-      if (daysDiff < ROTATION_DAYS) return seed;
-    }
-    // Generate new seed and store it
-    const newSeed = Math.floor(Math.random() * 1000000);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ seed: newSeed, timestamp: now }));
-    return newSeed;
-  }
-
-  function seededShuffle(arr, seed) {
-    // Deterministic shuffle so same seed = same order
-    const a = [...arr];
-    let s = seed;
-    for (let i = a.length - 1; i > 0; i--) {
-      s = (s * 1664525 + 1013904223) & 0xffffffff;
-      const j = Math.abs(s) % (i + 1);
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function renderHpGallery() {
-    const grid = document.getElementById('hpGalleryGrid');
-    const note = document.getElementById('galleryRefreshNote');
-    if (!grid || typeof EVERSTONE_GALLERY === 'undefined') return;
-
-    const photos = EVERSTONE_GALLERY;
-
-    if (!photos.length) {
-      // Show placeholder cells if no photos yet
-      grid.innerHTML = [1,2,3,4,5,6,7,8,9].map(() => `
-        <div class="hp-gallery-placeholder" style="position:relative;">
-          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 6L42 18V42H6V18L24 6Z" stroke="#b8922a" stroke-width="1.5" fill="none"/></svg>
-          <div class="hp-gallery-placeholder-label">Photo Coming Soon</div>
-        </div>`).join('');
-      return;
-    }
-
-    // Featured photos always included, rest shuffled by 30-day seed
-    const featured = photos.filter(p => p.featured);
-    const others = photos.filter(p => !p.featured);
-    const seed = getSeed();
-    const shuffledOthers = seededShuffle(others, seed);
-    const pool = [...featured, ...shuffledOthers].slice(0, GRID_SIZE);
-
-    grid.innerHTML = pool.map((p, i) => `
-      <a class="hp-gallery-item" href="gallery.html" aria-label="${p.caption}, ${p.community}. Open the full gallery.">
-        <img src="${p.src}" alt="${p.caption}"${p.width && p.height ? ` width="${p.width}" height="${p.height}"` : ''} loading="lazy" />
-        <div class="hp-gallery-overlay">
-          <div>
-            <div class="hp-gallery-caption">${p.caption}</div>
-            <div class="hp-gallery-sub">${p.community}</div>
-          </div>
-        </div>
-      </a>`).join('');
-
-    // Show next rotation note if there are more photos than the grid
-    if (photos.length > GRID_SIZE) {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const { timestamp } = JSON.parse(stored);
-        const nextRotation = new Date(timestamp + ROTATION_DAYS * 24 * 60 * 60 * 1000);
-        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        note.textContent = `Showing ${pool.length} of ${photos.length} photos · Gallery rotates on ${months[nextRotation.getMonth()]} ${nextRotation.getDate()}`;
-      }
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', renderHpGallery);
-})();
-</script>
-
-<!-- Keep the hero video looping even if the browser stops it -->
-<script>
-(function() {
-  const v = document.querySelector('.hero-video');
-  if (!v) return;
-  const restart = () => { v.currentTime = 0; v.play().catch(() => {}); };
-  v.addEventListener('ended', restart);
-  // If playback freezes (e.g. a slow connection), nudge it every few seconds
-  let last = -1;
-  setInterval(() => {
-    if (document.hidden || getComputedStyle(v).display === 'none') return;
-    if (v.paused || v.currentTime === last) {
-      if (v.duration && v.currentTime >= v.duration - 0.5) restart();
-      else v.play().catch(() => {});
-    }
-    last = v.currentTime;
-  }, 3000);
-})();
-</script>
-
+<dialog class="movie" id="tour" aria-labelledby="tour-title">
+  <button type="button" class="round close" aria-label="Close tour" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  <div class="film-choices" role="group" aria-label="Choose video">
+    <button type="button" aria-pressed="true" data-video="1203-meadow-crossing-tour.mp4" data-poster="tour-poster.jpg">Home Tour</button>
+    <button type="button" aria-pressed="false" data-video="hero-loop.mp4" data-poster="hero-poster.jpg">Exterior</button>
+  </div>
+  <video controls playsinline preload="none" poster="tour-poster.jpg" aria-label="Video tour of 1203 NE Meadow Crossing Drive"></video>
+  <div class="movie-copy">
+    <h2 id="tour-title">Tour 1203 NE Meadow Crossing</h2>
+    <p>Walk through our newest finished home in The Crossings at Deer Creek, from the open kitchen and stone fireplace to the finished basement with wet bar.</p>
+    <div class="movie-specs">5 Beds &nbsp; · &nbsp; 3 Baths &nbsp; · &nbsp; 3 Car Garage &nbsp; · &nbsp; Ankeny, Iowa</div>
+  </div>
+</dialog>
+<dialog id="property" aria-labelledby="detail-address"><button type="button" class="round close" aria-label="Close home details" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button><div id="home-info"></div></dialog>
 </body>
 </html>
