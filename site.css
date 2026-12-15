@@ -140,7 +140,6 @@ summary:hover{color:var(--brass)}
 .placeholder{display:grid;place-items:center;color:#fff}
 .house-photo:focus-visible{outline-offset:-5px}
 .house-photo img,.tile img{transition:transform .55s ease}
-.house-photo:hover img,.tile:hover img{transform:scale(1.035)}
 .badge,.film-tag{position:absolute;left:22px;font-size:.9rem;font-weight:700;border-radius:3px}
 .badge{top:22px;background:var(--green);color:#fff;padding:10px 16px}
 .film-tag{display:flex;gap:8px;align-items:center;bottom:22px;background:#fff;color:var(--ink);padding:12px 15px;box-shadow:0 2px 8px #0002;min-height:44px}
@@ -480,3 +479,55 @@ details[open] .step{background:var(--green);color:white;border-color:var(--green
  .property-controls span{min-width:41px;font-size:.8rem}
  #property .film-tag{padding-inline:9px;gap:3px}
 }
+
+/* Keep the navigation steady while the page beneath it changes. */
+@media (prefers-reduced-motion:no-preference) {
+ :root{--settle:cubic-bezier(.22,.8,.25,1)}
+ main{animation:page-in 360ms var(--settle)}
+ .hero-text,.intro-text,.directory>h1{animation:arrive 520ms var(--settle)}
+ .in-view{animation:arrive 520ms var(--settle)}
+ :is(.btn,.round,.film-tag,.step){
+  transition:background-color .26s,color .24s,border-color .24s,
+             box-shadow .32s var(--settle),translate .32s var(--settle),scale .18s;
+ }
+ :is(.text-link,.phone-link,footer a,summary,.filters button,.film-choices button,.place button,.details button:not(.btn)){
+  transition:color .24s;
+ }
+ nav a:after{transition:transform .38s var(--settle)}
+ .filters button:after,.film-choices button:after{
+  scale:0 1;transform-origin:left;transition:scale .34s var(--settle),background-color .25s;
+ }
+ :is(.filters,.film-choices) button:is([aria-pressed=true],:hover):after{scale:1}
+ .text-link .icon,.tile span .icon,.btn .icon{transition:translate .3s var(--settle)}
+ .tile img,.house-photo img{transition:transform .85s var(--settle)}
+ .tile span{transition:padding-bottom .4s var(--settle)}
+ :is(.btn,.round,.film-tag):enabled:active,a.btn:active{scale:.975;translate:0 0;transition-duration:90ms}
+ summary:after{transition:rotate .34s var(--settle),background-size .25s}
+ details[open] summary:after{rotate:180deg}
+ details[open] .answer{animation:show-panel .32s var(--settle)}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  details::details-content{interpolate-size:allow-keywords;height:0;overflow:clip;transition:height .32s var(--settle),content-visibility .32s allow-discrete}
+  details[open]::details-content{height:auto}
+ }
+ dialog[open]{animation:open-dialog .34s var(--settle)}
+ dialog[open]::backdrop{animation:fade-in .28s ease-out}
+ .gallery-grid .tile,.directory .listing{animation:show-panel .38s var(--settle)}
+ #inquiry :is(input,textarea){transition:border-color .22s,box-shadow .22s}
+}
+@media (max-width:980px) and (prefers-reduced-motion:no-preference){
+ .mast.expanded nav{animation:show-panel .28s var(--settle)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(.btn,.round,.film-tag):hover:not(:disabled):not(:active){
+  translate:0 -2px;box-shadow:0 7px 18px -7px #081e1666;
+ }
+ .text-link:hover .icon,.btn:hover .icon{translate:3px 0}
+ .house-photo:hover img,.tile:hover img{transform:scale(1.045)}
+ .tile:hover span{padding-bottom:25px}
+ .tile:hover span .icon{translate:2px -2px}
+}
+@keyframes fade-in{from{opacity:0}}
+@keyframes page-in{from{opacity:.15}to{opacity:1}}
+@keyframes arrive{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+@keyframes show-panel{from{opacity:0;translate:0 -6px}to{opacity:1;translate:none}}
+@keyframes open-dialog{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}

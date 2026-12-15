@@ -177,3 +177,27 @@ if ($('#inquiry')) {
   });
   send.disabled = false;
 }
+
+// Animate only on first entry. Content stays visible without JavaScript.
+function watchSections() {
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const section = entry.target;
+      observer.unobserve(section);
+      if (reduced.matches || section.matches(':focus-within,:target') ||
+          section.getBoundingClientRect().top < innerHeight * .35) continue;
+      section.classList.add('in-view');
+      section.addEventListener('animationend', function finish(e) {
+        if (e.target !== section) return;
+        section.classList.remove('in-view');
+        section.removeEventListener('animationend',finish);
+      });
+    }
+  });
+  for (const section of $$('main > section:not(:first-child)')) {
+    if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
+  }
+}
+document.addEventListener('DOMContentLoaded',watchSections,{once:true});
